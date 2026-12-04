@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monte o seu — Customizador de Air Force 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0c0d12;--bg2:#121420;--panel:#15172a;--card:#171a2b;--line:#262a3d;
+    --ink:#f4f5fb;--muted:#9ea3bd;--volt:#c8ff2f;--cyan:#2fe3ff;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:
+      radial-gradient(900px 500px at 15% -5%,rgba(200,255,47,.08),transparent 60%),
+      radial-gradient(800px 500px at 100% 100%,rgba(47,227,255,.07),transparent 60%),var(--bg);
+    color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Archivo',sans-serif;letter-spacing:-.02em}
+  a{color:inherit}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(12,13,18,.8);backdrop-filter:blur(12px);z-index:20}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Archivo';font-weight:900;font-size:1.2rem}
+  .brand .mk{width:36px;height:36px;border-radius:10px;background:var(--volt);color:#0b0c10;display:grid;place-items:center;font-size:1.1rem}
+  .brand b{color:var(--volt)}
+  .topbar .sub{font-size:.76rem;color:var(--muted);font-weight:500}
+  .layout{display:grid;grid-template-columns:1fr 380px;gap:0;min-height:calc(100vh - 73px)}
+
+  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;overflow:hidden}
+  .stage-head{position:absolute;top:22px;left:28px}
+  .stage-head .eye{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--volt);font-weight:700}
+  .stage-head h1{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin-top:6px}
+  .stage-head p{color:var(--muted);font-size:.86rem;margin-top:4px;max-width:360px}
+  .shoe-holder{width:100%;max-width:780px;filter:drop-shadow(0 38px 46px rgba(0,0,0,.55))}
+  #shoe{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  #shoe.flipped{transform:scaleX(-1)}
+  .floor{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);width:60%;max-width:560px;height:42px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent 75%)}
+  .hint-sel{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.82rem;color:var(--muted);
+    background:rgba(10,11,16,.6);border:1px solid var(--line);padding:8px 16px;border-radius:50px;backdrop-filter:blur(6px)}
+  .hint-sel b{color:var(--volt)}
+  .part{cursor:pointer;transition:filter .15s}
+  .part:hover{filter:brightness(1.06)}
+
+  .panel{background:linear-gradient(180deg,var(--bg2),var(--bg));border-left:1px solid var(--line);padding:24px;overflow-y:auto;max-height:calc(100vh - 73px)}
+  .sel-head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+  .sel-swatch{width:44px;height:44px;border-radius:11px;border:2px solid #ffffff22;flex:0 0 44px}
+  .sel-head .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sel-head .nm{font-family:'Archivo';font-weight:800;font-size:1.15rem;margin-top:2px}
+  .block{margin-bottom:24px}
+  .block h3{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .block h3::before{content:"";width:16px;height:2px;background:var(--volt);border-radius:2px}
+  .colors{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
+  .sw{aspect-ratio:1;border-radius:9px;cursor:pointer;border:2px solid transparent;transition:.15s;position:relative}
+  .sw:hover{transform:scale(1.12)}
+  .sw.on{border-color:var(--volt)}
+  .custom-row{display:flex;gap:10px;margin-top:12px;align-items:center}
+  .custom-row input[type=color]{width:46px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;padding:3px}
+  .custom-row label{font-size:.82rem;color:var(--muted)}
+  .patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pat{aspect-ratio:1.4;border-radius:10px;cursor:pointer;border:2px solid var(--line);overflow:hidden;position:relative;display:grid;place-items:end;transition:.15s}
+  .pat:hover{border-color:#3a4058;transform:translateY(-2px)}
+  .pat span{font-size:.64rem;font-weight:600;background:rgba(0,0,0,.55);width:100%;text-align:center;padding:3px 0;color:#fff;position:relative;z-index:1}
+  .presets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .preset{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 12px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.15s;text-align:left}
+  .preset:hover{border-color:var(--volt);transform:translateY(-2px)}
+  .preset .dots{display:flex;gap:3px}
+  .preset .dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .preset b{font-size:.82rem}
+  .parts-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.78rem;padding:7px 12px;border-radius:50px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.15s;display:flex;align-items:center;gap:7px;color:var(--ink)}
+  .chip:hover{border-color:#3a4058}
+  .chip.active{border-color:var(--volt);color:var(--volt)}
+  .chip i{width:11px;height:11px;border-radius:50%;border:1px solid #ffffff44}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.86rem;border:none;cursor:pointer;padding:13px;border-radius:11px;transition:.18s;width:100%}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--volt)}
+  .btn-wa{background:#25d366;color:#07140c;grid-column:1/-1}
+  .btn-wa:hover{transform:translateY(-2px)}
+  .disc{font-size:.72rem;color:#6b7190;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;line-height:1.5}
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .panel{border-left:none;border-top:1px solid var(--line);max-height:none}
+    .stage{min-height:52vh}
+    .stage-head{position:static;text-align:center;margin-bottom:10px}
+    .stage-head p{margin:4px auto 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="mk">◎</span> RE<b>VIVA</b> <span style="font-weight:500;color:var(--muted);font-size:.9rem">· Studio</span></div>
+  <div class="sub">Monte o seu Air Force 1 — clique numa parte e pinte</div>
+</div>
+
+<div class="layout">
+  <!-- STAGE -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="eye">Customizador</div>
+      <h1>Monte o seu AF1</h1>
+      <p>Clique em qualquer parte do tênis e escolha a cor ou estampa. Base Air Force 1 branco.</p>
+    </div>
+
+    <div class="shoe-holder">
+      <!-- ============ AIR FORCE 1 (SVG, lateral) ============ -->
+      <svg id="shoe" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Air Force 1 customizável">
+        <defs>
+          <clipPath id="upperClip">
+            <path d="M 92 432 C 84 332 116 250 188 218 C 230 200 284 196 320 202 C 350 207 370 217 396 234
+                     C 416 214 436 198 462 194 C 522 188 568 210 604 238 C 682 234 772 240 842 270
+                     C 886 288 918 326 910 368 C 905 402 888 432 852 432 Z"/>
+          </clipPath>
+          <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#000" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".33"/>
+          </linearGradient>
+          <pattern id="pat-brasil" width="60" height="42" patternUnits="userSpaceOnUse">
+            <rect width="60" height="42" fill="#13a538"/>
+            <polygon points="30,5 56,21 30,37 4,21" fill="#ffd200"/>
+            <circle cx="30" cy="21" r="8.5" fill="#1d3f8a"/>
+          </pattern>
+          <pattern id="pat-stripe" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="26" height="26" fill="#e23b4e"/><rect width="13" height="26" fill="#111318"/>
+          </pattern>
+          <pattern id="pat-camo" width="70" height="70" patternUnits="userSpaceOnUse">
+            <rect width="70" height="70" fill="#5a6342"/>
+            <path d="M8 10 Q25 2 34 16 Q40 30 22 34 Q6 30 8 10Z" fill="#3c4430"/>
+            <path d="M44 38 Q62 32 64 50 Q58 66 42 60 Q34 48 44 38Z" fill="#2c3222"/>
+            <path d="M12 46 Q24 44 26 56 Q20 66 10 60 Q6 52 12 46Z" fill="#7a8456"/>
+          </pattern>
+          <pattern id="pat-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <rect width="22" height="22" fill="#0b2a6b"/><circle cx="6" cy="6" r="3" fill="#fff"/><circle cx="17" cy="17" r="3" fill="#fff"/>
+          </pattern>
+          <pattern id="pat-leopard" width="60" height="60" patternUnits="userSpaceOnUse">
+            <rect width="60" height="60" fill="#e8c57a"/>
+            <g fill="#6b4a1e"><ellipse cx="14" cy="16" rx="7" ry="5"/><ellipse cx="40" cy="30" rx="8" ry="6"/><ellipse cx="22" cy="44" rx="6" ry="5"/><ellipse cx="52" cy="10" rx="5" ry="4"/></g>
+          </pattern>
+          <pattern id="pat-denim" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#3457a0"/><path d="M0 0 L10 10 M-2 8 L8 18 M8 -2 L18 8" stroke="#2a4684" stroke-width="2"/>
+          </pattern>
+        </defs>
+
+        <!-- OUTSOLE -->
+        <path class="part" data-part="outsole" fill="#efe9dc"
+          d="M 86 490 L 912 490 C 936 492 946 510 926 528 C 908 542 120 544 98 536 C 76 530 70 506 86 490 Z"/>
+        <!-- MIDSOLE -->
+        <path class="part" data-part="midsole" fill="#ffffff"
+          d="M 64 468 C 62 430 108 418 164 416 L 430 414 C 520 432 560 432 612 420 L 770 412
+             C 828 408 884 414 918 440 C 946 462 944 490 916 492 L 94 492 C 74 492 66 484 64 468 Z"/>
+
+        <!-- UPPER BASE (white) -->
+        <path pointer-events="none" fill="#ffffff"
+          d="M 92 432 C 84 332 116 250 188 218 C 230 200 284 196 320 202 C 350 207 370 217 396 234
+             C 416 214 436 198 462 194 C 522 188 568 210 604 238 C 682 234 772 240 842 270
+             C 886 288 918 326 910 368 C 905 402 888 432 852 432 Z"/>
+
+        <!-- PANELS (clipped to upper silhouette) -->
+        <g clip-path="url(#upperClip)">
+          <path class="part" data-part="heel" fill="#f7f6f2"
+            d="M 92 432 C 84 332 112 252 188 218 C 168 250 150 322 152 432 Z"/>
+          <path class="part" data-part="quarter" fill="#ffffff"
+            d="M 150 432 C 150 330 158 252 198 226 C 258 200 330 206 372 240 C 404 274 410 346 406 432 Z"/>
+          <path class="part" data-part="eyestay" fill="#ffffff"
+            d="M 406 432 C 408 346 404 272 442 248 C 492 226 560 228 602 246 C 636 274 646 346 648 432 Z"/>
+          <path class="part" data-part="toe" fill="#ffffff"
+            d="M 648 432 C 646 346 650 286 696 266 C 766 246 836 258 874 288 C 914 318 924 356 912 390 C 905 414 886 432 850 432 Z"/>
+          <!-- SWOOSH -->
+          <path class="part" data-part="swoosh" fill="#111318"
+            d="M 622 302 C 560 300 480 306 404 330 C 330 356 258 380 178 404
+               C 262 392 340 384 410 372 C 490 358 556 350 612 344 C 620 330 624 314 622 302 Z"/>
+          <!-- LACES -->
+          <g class="part" data-part="laces" fill="#ffffff">
+            <rect x="455" y="270" width="150" height="16" rx="8" transform="rotate(-4 530 278)"/>
+            <rect x="455" y="300" width="156" height="16" rx="8" transform="rotate(-3 533 308)"/>
+            <rect x="455" y="330" width="162" height="16" rx="8" transform="rotate(-2 536 338)"/>
+            <rect x="455" y="360" width="166" height="16" rx="8" transform="rotate(-1 538 368)"/>
+          </g>
+          <!-- shading over panels -->
+          <path pointer-events="none" opacity=".35" fill="url(#sheen)"
+            d="M 150 250 C 320 214 540 210 710 248 C 800 268 865 300 892 332 L 892 352
+               C 740 302 540 302 380 314 C 270 322 195 338 150 350 Z"/>
+          <path pointer-events="none" opacity=".4" fill="url(#shade)"
+            d="M 96 392 C 320 416 600 416 902 390 L 902 434 L 96 434 Z"/>
+        </g>
+
+        <!-- ankle opening -->
+        <path pointer-events="none" fill="#1b1d25"
+          d="M 350 228 C 372 220 398 228 414 252 C 420 264 416 274 406 278 C 382 272 362 256 352 240 C 348 234 347 230 350 228 Z"/>
+
+        <!-- COLLAR padding -->
+        <path class="part" data-part="collar" fill="#f4f3ef"
+          d="M 184 216 C 206 198 258 192 312 196 C 340 198 356 210 356 232 C 332 226 292 228 260 238
+             C 230 247 206 258 188 270 C 180 250 178 230 184 216 Z"/>
+
+        <!-- TONGUE -->
+        <path class="part" data-part="tongue" fill="#f7f6f2"
+          d="M 402 238 C 410 190 428 166 460 164 C 492 164 508 190 514 232 C 516 252 514 262 512 268 L 430 270 C 414 264 404 252 402 238 Z"/>
+        <rect pointer-events="none" x="444" y="198" width="34" height="16" rx="4" fill="#15161c" opacity=".8"/>
+
+        <!-- DEUBRÉ -->
+        <g class="part" data-part="deubre">
+          <rect x="604" y="352" width="26" height="42" rx="6" fill="#d9d9de"/>
+          <circle cx="617" cy="363" r="3.4" fill="#8a8f99"/><circle cx="617" cy="383" r="3.4" fill="#8a8f99"/>
+        </g>
+
+        <!-- eyelets -->
+        <g fill="#c7cad3" pointer-events="none">
+          <circle cx="452" cy="278" r="5"/><circle cx="452" cy="308" r="5"/><circle cx="452" cy="338" r="5"/><circle cx="452" cy="368" r="5"/>
+          <circle cx="610" cy="282" r="5"/><circle cx="614" cy="312" r="5"/><circle cx="618" cy="342" r="5"/><circle cx="620" cy="372" r="5"/>
+        </g>
+        <!-- toe perforations -->
+        <g fill="#00000022" pointer-events="none">
+          <circle cx="720" cy="300" r="3"/><circle cx="745" cy="296" r="3"/><circle cx="770" cy="296" r="3"/><circle cx="795" cy="300" r="3"/>
+          <circle cx="730" cy="320" r="3"/><circle cx="755" cy="316" r="3"/><circle cx="780" cy="317" r="3"/><circle cx="805" cy="322" r="3"/>
+          <circle cx="742" cy="340" r="3"/><circle cx="767" cy="337" r="3"/><circle cx="792" cy="339" r="3"/>
+        </g>
+        <!-- stitching -->
+        <g fill="none" stroke="#00000018" stroke-width="2" stroke-dasharray="5 5" pointer-events="none">
+          <path d="M 406 300 C 404 350 406 405 406 428"/>
+          <path d="M 648 300 C 648 350 648 405 648 428"/>
+          <path d="M 152 320 C 152 365 152 410 152 428"/>
+        </g>
+        <!-- AIR text on midsole -->
+        <text x="176" y="470" font-family="Archivo, sans-serif" font-weight="900" font-size="24" fill="#00000026" pointer-events="none" letter-spacing="2">AIR</text>
+      </svg>
+    </div>
+
+    <div class="floor"></div>
+    <div class="hint-sel">Parte selecionada: <b id="selName">nenhuma</b> · clique no tênis</div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+    <div class="sel-head">
+      <div class="sel-swatch" id="selSwatch" style="background:#ffffff"></div>
+      <div>
+        <div class="lbl">Editando</div>
+        <div class="nm" id="selNamePanel">Selecione uma parte</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Cores</h3>
+      <div class="colors" id="colors"></div>
+      <div class="custom-row">
+        <input type="color" id="customColor" value="#2f6fed" />
+        <label>Cor personalizada</label>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Estampas &amp; bandeiras</h3>
+      <div class="patterns" id="patterns"></div>
+    </div>
+
+    <div class="block">
+      <h3>Combinações prontas</h3>
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <div class="block">
+      <h3>Partes do tênis</h3>
+      <div class="parts-chips" id="chips"></div>
+    </div>
+
+    <div class="block">
+      <div class="actions">
+        <button class="btn btn-ghost" id="flipBtn">🔁 Virar</button>
+        <button class="btn btn-ghost" id="resetBtn">↺ Resetar</button>
+        <a class="btn btn-wa" id="waBtn" href="#">💬 Pedir este modelo no WhatsApp</a>
+      </div>
+    </div>
+
+    <p class="disc">Protótipo/conceito. "Air Force 1", "Nike" e o Swoosh são marcas registradas da Nike, Inc. — esta é uma demonstração não oficial, sem afiliação. O desenho é um vetor estilizado para mostrar o recurso de customização.</p>
+  </div>
+</div>
+
+<script>
+const PARTS={
+  toe:'Biqueira / cabedal', eyestay:'Painel dos ilhoses', swoosh:'Swoosh', quarter:'Lateral',
+  heel:'Calcanhar', collar:'Colarinho', tongue:'Língua', laces:'Cadarço',
+  midsole:'Entressola', outsole:'Solado', deubre:'Etiqueta'
+};
+const COLORS=['#ffffff','#f2efe9','#d9d9de','#9aa0a6','#3a3f47','#15161c',
+  '#e23b4e','#ff6a1a','#f4c20d','#2fbf4f','#0a7d3b','#2f6fed','#0b2a6b','#7b3ff2',
+  '#ff5ca0','#00b3b3','#7a5230','#c8ff2f','#d4af37','#6b1f3a'];
+const PATTERNS=[
+  {id:'pat-brasil',name:'Brasil'},{id:'pat-stripe',name:'Listras'},{id:'pat-camo',name:'Camuflado'},
+  {id:'pat-dots',name:'Bolinhas'},{id:'pat-leopard',name:'Oncinha'},{id:'pat-denim',name:'Jeans'}
+];
+const PRESETS=[
+  {name:'Clássico branco', colors:{toe:'#fff',eyestay:'#fff',swoosh:'#fff',quarter:'#fff',heel:'#f7f6f2',collar:'#f4f3ef',tongue:'#f7f6f2',laces:'#fff',midsole:'#fff',outsole:'#efe9dc',deubre:'#d9d9de'}, dots:['#fff','#eee','#efe9dc']},
+  {name:'Brasil', colors:{swoosh:'#13a538',quarter:'#ffd200',eyestay:'#1d3f8a',toe:'#fff',laces:'#13a538',heel:'#ffd200',deubre:'url(#pat-brasil)'}, dots:['#13a538','#ffd200','#1d3f8a']},
+  {name:'Panda', colors:{swoosh:'#15161c',quarter:'#15161c',heel:'#15161c',collar:'#15161c',eyestay:'#fff',toe:'#fff',tongue:'#fff',laces:'#15161c'}, dots:['#15161c','#fff','#15161c']},
+  {name:'Fogo', colors:{swoosh:'#e23b4e',toe:'#e23b4e',quarter:'#15161c',eyestay:'#15161c',heel:'#e23b4e',laces:'#15161c'}, dots:['#e23b4e','#15161c','#e23b4e']},
+  {name:'Navy', colors:{swoosh:'#0b2a6b',heel:'#0b2a6b',eyestay:'#0b2a6b',quarter:'#fff',toe:'#fff',laces:'#0b2a6b',deubre:'#d4af37'}, dots:['#0b2a6b','#fff','#d4af37']},
+  {name:'Volt', colors:{swoosh:'#c8ff2f',laces:'#c8ff2f',quarter:'#15161c',eyestay:'#15161c',toe:'#15161c',heel:'#c8ff2f'}, dots:['#c8ff2f','#15161c','#c8ff2f']}
+];
+
+const shoe=document.getElementById('shoe');
+const state={};
+let current=null;
+
+function partEls(p){return shoe.querySelectorAll('[data-part="'+p+'"]');}
+function fillOf(p){const el=shoe.querySelector('[data-part="'+p+'"]');if(!el)return '#ffffff';
+  return el.getAttribute('fill')||(el.firstElementChild&&el.firstElementChild.getAttribute('fill'))||'#ffffff';}
+function setFill(p,val){
+  partEls(p).forEach(el=>{
+    if(el.tagName.toLowerCase()==='g'){el.querySelectorAll('rect,path,polygon').forEach(c=>c.setAttribute('fill',val));}
+    else el.setAttribute('fill',val);
+  });
+  state[p]=val; if(current===p)reflectCurrent(); updateChips();
+}
+function select(p){
+  current=p;
+  shoe.querySelectorAll('.part').forEach(e=>{e.style.stroke='';e.querySelectorAll&&e.querySelectorAll('*').forEach(c=>c.style.stroke='');});
+  if(p){partEls(p).forEach(el=>{el.style.stroke='var(--volt)';el.style.strokeWidth='3.5';el.style.strokeDasharray='8 5';});}
+  reflectCurrent(); updateChips();
+}
+function reflectCurrent(){
+  document.getElementById('selName').textContent=PARTS[current]||'nenhuma';
+  document.getElementById('selNamePanel').textContent=PARTS[current]||'Selecione uma parte';
+  const f=state[current]||'#ffffff';
+  document.getElementById('selSwatch').style.background=(''+f).indexOf('url(')===0?'repeating-linear-gradient(45deg,#777,#777 5px,#aaa 5px,#aaa 10px)':f;
+  document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.c===f));
+}
+
+const colorsEl=document.getElementById('colors');
+COLORS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.dataset.c=c;b.title=c;
+  b.addEventListener('click',()=>{if(current){setFill(current,c);}reflectCurrent();});colorsEl.appendChild(b);});
+document.getElementById('customColor').addEventListener('input',e=>{if(current)setFill(current,e.target.value);reflectCurrent();});
+
+const patEl=document.getElementById('patterns');
+PATTERNS.forEach(p=>{const b=document.createElement('button');b.className='pat';
+  b.innerHTML='<svg width="100%" height="100%" style="position:absolute;inset:0"><rect width="100%" height="100%" fill="url(#'+p.id+')"/></svg><span>'+p.name+'</span>';
+  b.addEventListener('click',()=>{if(current)setFill(current,'url(#'+p.id+')');reflectCurrent();});patEl.appendChild(b);});
+
+const presetsEl=document.getElementById('presets');
+PRESETS.forEach(pr=>{const b=document.createElement('button');b.className='preset';
+  b.innerHTML='<span class="dots">'+pr.dots.map(d=>'<i style="background:'+d+'"></i>').join('')+'</span><b>'+pr.name+'</b>';
+  b.addEventListener('click',()=>applyPreset(pr));presetsEl.appendChild(b);});
+function applyPreset(pr){Object.keys(PARTS).forEach(p=>{if(pr.colors[p])setFill(p,pr.colors[p]);});reflectCurrent();}
+
+const chipsEl=document.getElementById('chips');
+function buildChips(){chipsEl.innerHTML='';Object.entries(PARTS).forEach(([k,label])=>{
+  const b=document.createElement('button');b.className='chip';b.dataset.p=k;
+  b.innerHTML='<i></i>'+label;b.addEventListener('click',()=>select(k));chipsEl.appendChild(b);});updateChips();}
+function updateChips(){chipsEl.querySelectorAll('.chip').forEach(c=>{
+  c.classList.toggle('active',c.dataset.p===current);
+  const f=state[c.dataset.p]||'#fff';c.querySelector('i').style.background=(''+f).indexOf('url(')===0?'#888':f;});}
+
+shoe.querySelectorAll('.part').forEach(el=>{el.addEventListener('click',ev=>{ev.stopPropagation();select(el.dataset.part);});});
+
+document.getElementById('flipBtn').addEventListener('click',()=>shoe.classList.toggle('flipped'));
+document.getElementById('resetBtn').addEventListener('click',()=>{applyPreset(PRESETS[0]);select(null);});
+document.getElementById('waBtn').addEventListener('click',e=>{
+  let txt='Olá! Quero este Air Force 1 personalizado:%0A';
+  Object.entries(PARTS).forEach(([k,l])=>{const f=state[k]||'#fff';const v=(''+f).indexOf('url(')===0?('estampa '+f.replace('url(#pat-','').replace(')','')):f;txt+='• '+l+': '+v+'%0A';});
+  e.currentTarget.href='https://wa.me/5511000000000?text='+txt;
+});
+
+Object.keys(PARTS).forEach(p=>{state[p]=fillOf(p);});
+buildChips();
+</script>
+</body>
+</html>

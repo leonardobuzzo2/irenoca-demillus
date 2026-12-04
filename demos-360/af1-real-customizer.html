@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monte o seu Air Force 1 — 3D real 360° + Customização</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#0c0d12;--bg2:#121420;--card:#171a2b;--line:#262a3d;--ink:#f4f5fb;--muted:#9ea3bd;--volt:#c8ff2f;--cyan:#2fe3ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(900px 500px at 15% -5%,rgba(200,255,47,.08),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(47,227,255,.07),transparent 60%),var(--bg)}
+  h1,h2,h3{font-family:'Archivo',sans-serif;letter-spacing:-.02em}
+  a{color:inherit}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(12,13,18,.8);backdrop-filter:blur(12px);z-index:20}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Archivo';font-weight:900;font-size:1.2rem}
+  .brand .mk{width:36px;height:36px;border-radius:10px;background:var(--volt);color:#0b0c10;display:grid;place-items:center;font-size:1.1rem}
+  .brand b{color:var(--volt)}
+  .topbar .sub{font-size:.76rem;color:var(--muted)}
+  .layout{display:grid;grid-template-columns:1fr 372px;min-height:calc(100vh - 69px)}
+  .stage{position:relative;display:flex;flex-direction:column}
+  .stage-head{position:absolute;top:20px;left:26px;z-index:5;pointer-events:none}
+  .stage-head .eye{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--volt);font-weight:700}
+  .stage-head h1{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:900;margin-top:6px}
+  .stage-head p{color:var(--muted);font-size:.84rem;margin-top:4px;max-width:340px}
+  #stage{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #stage:active{cursor:grabbing}
+  .stage-badges{position:absolute;top:22px;right:22px;z-index:5;display:flex;gap:8px}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:rgba(10,11,16,.6);border:1px solid var(--line);border-radius:50px;padding:7px 13px;font-size:.72rem;color:var(--volt);backdrop-filter:blur(6px)}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--volt);animation:p 1.8s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(200,255,47,.5)}70%{box-shadow:0 0 0 10px rgba(200,255,47,0)}100%{box-shadow:0 0 0 0 rgba(200,255,47,0)}}
+  .hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;font-size:.8rem;color:var(--muted);background:rgba(10,11,16,.6);border:1px solid var(--line);padding:8px 16px;border-radius:50px;backdrop-filter:blur(6px);transition:.4s}
+  .hint b{color:var(--volt)}
+  .panel{background:linear-gradient(180deg,var(--bg2),var(--bg));border-left:1px solid var(--line);padding:22px;overflow-y:auto;max-height:calc(100vh - 69px)}
+  .sel-head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:18px;display:flex;align-items:center;gap:13px}
+  .sel-swatch{width:42px;height:42px;border-radius:11px;border:2px solid #ffffff22;flex:0 0 42px;background:#fff}
+  .sel-head .lbl{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sel-head .nm{font-family:'Archivo';font-weight:800;font-size:1.08rem;margin-top:2px}
+  .block{margin-bottom:22px}
+  .block h3{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:8px}
+  .block h3::before{content:"";width:16px;height:2px;background:var(--volt);border-radius:2px}
+  .colors{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+  .sw{aspect-ratio:1;border-radius:9px;cursor:pointer;border:2px solid transparent;transition:.15s}
+  .sw:hover{transform:scale(1.12)}.sw.on{border-color:var(--volt)}
+  .custom-row{display:flex;gap:10px;margin-top:11px;align-items:center}
+  .custom-row input[type=color]{width:46px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;padding:3px}
+  .custom-row label{font-size:.8rem;color:var(--muted)}
+  .patterns{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .pat{aspect-ratio:1;border-radius:10px;cursor:pointer;border:2px solid var(--line);overflow:hidden;position:relative;transition:.15s}
+  .pat:hover{border-color:#3a4058}.pat canvas{width:100%;height:100%;display:block}
+  .pat span{position:absolute;bottom:0;left:0;right:0;font-size:.58rem;font-weight:600;background:rgba(0,0,0,.55);text-align:center;padding:2px 0;color:#fff}
+  .presets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .preset{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 11px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:.15s;text-align:left}
+  .preset:hover{border-color:var(--volt);transform:translateY(-2px)}
+  .preset .dots{display:flex;gap:3px}.preset .dots i{width:10px;height:10px;border-radius:50%}
+  .preset b{font-size:.8rem}
+  .parts-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:.76rem;padding:6px 11px;border-radius:50px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.15s;display:flex;align-items:center;gap:6px;color:var(--ink)}
+  .chip:hover{border-color:#3a4058}.chip.active{border-color:var(--volt);color:var(--volt)}
+  .chip i{width:10px;height:10px;border-radius:50%;border:1px solid #ffffff44}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:.84rem;border:none;cursor:pointer;padding:12px;border-radius:11px;transition:.18s;width:100%}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn-ghost:hover{border-color:var(--volt)}
+  .btn-wa{background:#25d366;color:#07140c;grid-column:1/-1;margin-top:9px}.btn-wa:hover{transform:translateY(-2px)}
+  .disc{font-size:.7rem;color:#6b7190;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;line-height:1.5}
+  #loader{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem;z-index:6;text-align:center;padding:20px}
+  .spinner{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--volt);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}.panel{border-left:none;border-top:1px solid var(--line);max-height:none}.stage{min-height:56vh}#stage{height:56vh}}
+
+  /* ---------- limpeza (slider sujo→limpo no 3D) ---------- */
+  .clean-range{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:50px;background:linear-gradient(90deg,#6b5a3a,#b8975a 35%,#e9ebf0 70%,#ffffff);outline:none;cursor:pointer;margin:2px 0 10px}
+  .clean-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--volt);border:3px solid #0b0c10;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .clean-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--volt);border:3px solid #0b0c10;cursor:pointer}
+  .clean-scale{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-bottom:2px}
+
+  /* ---------- antes/depois (fotos) ---------- */
+  .ba-section{padding:58px 26px 80px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .ba-head{text-align:center;max-width:640px;margin:0 auto 26px}
+  .ba-head .eye{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--volt);font-weight:700}
+  .ba-head h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;margin-top:6px}
+  .ba-head p{color:var(--muted);margin-top:8px;font-size:.88rem}
+  .ba-wrap{max-width:820px;margin:0 auto}
+  .ba{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;user-select:none;box-shadow:0 12px 40px rgba(0,0,0,.45);background:#000}
+  .ba-img{position:absolute;inset:0;display:grid;place-items:center;font-family:'Archivo';font-weight:900;font-size:2rem;letter-spacing:.04em;background-size:cover;background-position:center}
+  .ba-before{background:repeating-linear-gradient(45deg,#2a241c,#2a241c 14px,#251f18 14px,#251f18 28px);color:#7a6a4e}
+  .ba-after{background:radial-gradient(130% 130% at 30% 20%,#2b3a16,#0f1406);color:var(--volt);clip-path:inset(0 50% 0 0)}
+  .ba-label{position:absolute;top:14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;padding:5px 12px;border-radius:50px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+  .ba-label.l{left:14px;color:#b9a27a}.ba-label.r{right:14px;color:var(--volt)}
+  .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--volt);z-index:4;cursor:ew-resize}
+  .ba-handle::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--volt);color:#0b0c10;display:grid;place-items:center;font-size:1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+  .ba-note{text-align:center;color:#6b7190;font-size:.74rem;margin-top:14px;line-height:1.5}
+  .ba-note code{color:#9ea3bd;background:#171a2b;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.92em}
+  @media(max-width:900px){.ba-section{padding:40px 16px 60px}.ba-img{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="mk">◎</span> RE<b>VIVA</b> <span style="color:var(--muted);font-weight:500;font-size:.9rem">· Studio 3D</span></div>
+  <div class="sub">Monte o seu Air Force 1 — modelo 3D real, gira 360° e pinta cada parte</div>
+</div>
+<div class="layout">
+  <div class="stage">
+    <div class="stage-head">
+      <div class="eye">Customizador 3D</div>
+      <h1>Monte o seu AF1</h1>
+      <p>Air Force 1 em 3D de verdade. Arraste para girar 360° e clique numa parte para pintar.</p>
+    </div>
+    <div class="stage-badges"><span class="badge"><span class="pulse"></span> AF1 3D · 360°</span></div>
+    <canvas id="stage"></canvas>
+    <div id="loader"><div class="spinner"></div><span id="loaderTxt">Carregando o Air Force 1 3D…<br><small style="opacity:.7">modelo detalhado, a 1ª vez pode demorar</small></span></div>
+    <div class="hint" id="hint">🖱️ <b>Arraste</b> para girar · <b>clique</b> numa parte para pintar · role para zoom</div>
+  </div>
+  <div class="panel">
+    <div class="sel-head">
+      <div class="sel-swatch" id="selSwatch"></div>
+      <div><div class="lbl">Editando</div><div class="nm" id="selName">Clique numa parte</div></div>
+    </div>
+    <div class="block"><h3>Cores</h3><div class="colors" id="colors"></div>
+      <div class="custom-row"><input type="color" id="customColor" value="#2f6fed" /><label>Cor personalizada</label></div></div>
+    <div class="block"><h3>Estampas &amp; bandeiras</h3><div class="patterns" id="patterns"></div></div>
+    <div class="block"><h3>Combinações prontas</h3><div class="presets" id="presets"></div></div>
+    <div class="block"><h3>Partes do tênis</h3><div class="parts-chips" id="chips"></div></div>
+    <div class="block"><h3>Antes &amp; depois · limpeza</h3>
+      <div class="clean-scale"><span>😮‍💨 Sujo</span><span>Limpo ✨</span></div>
+      <input type="range" min="0" max="100" value="100" id="dirtRange" class="clean-range" aria-label="Nível de limpeza do tênis" />
+      <div class="actions">
+        <button class="btn btn-ghost" id="dirtyBtn">😮‍💨 Sujar</button>
+        <button class="btn btn-ghost" id="cleanBtn">✨ Limpar</button>
+      </div>
+    </div>
+    <div class="block">
+      <div class="actions">
+        <button class="btn btn-ghost" id="spinBtn">⏯️ Girar auto</button>
+        <button class="btn btn-ghost" id="resetBtn">↺ Resetar</button>
+      </div>
+      <a class="btn btn-wa" id="waBtn" href="#">💬 Pedir este modelo no WhatsApp</a>
+    </div>
+    <p class="disc">Protótipo/conceito. Modelo 3D de Air Force 1 gratuito, de repositório público (origem Sketchfab, com licença própria). "Air Force 1"/"Nike"/Swoosh são marcas da Nike, Inc. — verifique a licença do modelo e os direitos de marca antes de usar comercialmente.</p>
+  </div>
+</div>
+
+<!-- ANTES / DEPOIS (fotos reais da limpeza) -->
+<section class="ba-section" id="antes-depois">
+  <div class="ba-head">
+    <div class="eye">Resultado real</div>
+    <h2>Antes &amp; Depois da limpeza</h2>
+    <p>Arraste a alça para comparar. Troque pelas fotos reais dos trabalhos da loja.</p>
+  </div>
+  <div class="ba-wrap">
+    <div class="ba" id="ba">
+      <div class="ba-img ba-before" id="baBefore">ANTES</div>
+      <div class="ba-img ba-after" id="baAfter">DEPOIS</div>
+      <span class="ba-label l">ANTES</span>
+      <span class="ba-label r">DEPOIS</span>
+      <div class="ba-handle" id="baHandle"></div>
+      <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Comparar antes e depois" />
+    </div>
+    <p class="ba-note">Placeholder. Para usar fotos reais: em <code>#baBefore</code> e <code>#baAfter</code> troque o fundo por <code>background-image:url('antes.jpg')</code> e <code>url('depois.jpg')</code>.</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+const MODEL_URL='https://cdn.jsdelivr.net/gh/PINAKIMATHAN/DIGIBHEM-Intern-Pinaki-Shopping-Landing-Page-Project-Task-1@main/Pinaki-Landing-Page/shoes2/air_force1/scene.gltf';
+const HIDE=['plane1'];
+const LABELS={Leather:'Swoosh / overlays',Fabric_Upholstery_001a:'Cabedal (lateral)',Fabric:'Colarinho / gola',
+  material:'Ilhoses',laces:'Cadarço',Procedural_Simple_Cloth:'Forro / língua',nikeAF1_fabric_3:'Costura da sola',
+  sole_1:'Solado',sole_2:'Entressola',sole_3:'Sola (meio)',sole_4:'Sola (base)',material_11:'Faixa da sola'};
+const COLORS=['#ffffff','#f2efe9','#d9d9de','#9aa0a6','#3a3f47','#15161c',
+  '#e23b4e','#ff6a1a','#f4c20d','#2fbf4f','#0a7d3b','#2f6fed','#0b2a6b','#7b3ff2',
+  '#ff5ca0','#00b3b3','#7a5230','#c8ff2f','#d4af37','#6b1f3a'];
+const PATTERNS=[{id:'brasil',name:'Brasil'},{id:'camo',name:'Camo'},{id:'leopard',name:'Onça'},{id:'stripe',name:'Listras'}];
+
+function patTex(kind){
+  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  if(kind==='brasil'){x.fillStyle='#13a538';x.fillRect(0,0,128,128);x.fillStyle='#ffd200';x.beginPath();x.moveTo(64,14);x.lineTo(114,64);x.lineTo(64,114);x.lineTo(14,64);x.closePath();x.fill();x.fillStyle='#1d3f8a';x.beginPath();x.arc(64,64,24,0,7);x.fill();}
+  else if(kind==='camo'){x.fillStyle='#5a6342';x.fillRect(0,0,128,128);[['#3c4430',20,24,30],['#2c3222',88,64,26],['#7a8456',40,96,22],['#3c4430',104,110,18]].forEach(([col,cx,cy,r])=>{x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,r,r*0.75,0,0,7);x.fill();});}
+  else if(kind==='leopard'){x.fillStyle='#e8c57a';x.fillRect(0,0,128,128);x.fillStyle='#6b4a1e';[[28,32],[80,60],[44,92],[104,20],[16,104],[112,100]].forEach(([cx,cy])=>{x.beginPath();x.ellipse(cx,cy,13,10,0,0,7);x.fill();});}
+  else if(kind==='stripe'){x.fillStyle='#e23b4e';x.fillRect(0,0,128,128);x.fillStyle='#111318';x.save();x.translate(64,64);x.rotate(Math.PI/4);for(let i=-200;i<200;i+=40)x.fillRect(i,-200,20,400);x.restore();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=4;t.encoding=THREE.sRGBEncoding;return t;
+}
+
+const canvas=document.getElementById('stage');
+let renderer,scene,cam,pivot,raycaster,dist=4.6;
+let rx=0.05,ry=-0.7,auto=true,vx=0,down=false,px=0,py=0,lastMove=0,moved=0;
+let current=null;
+const mats={},baseCol={},baseMap={},state={};let PARTS=[];
+
+function initRenderer(){
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;
+  scene=new THREE.Scene();
+  cam=new THREE.PerspectiveCamera(42,1,0.1,100);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x20222c,1.05));
+  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(5,9,6);key.castShadow=true;
+  key.shadow.mapSize.set(2048,2048);key.shadow.camera.near=1;key.shadow.camera.far=30;
+  key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-0.0004;scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffffff,0.55);rim.position.set(-6,5,-6);scene.add(rim);
+  const fill=new THREE.DirectionalLight(0xffffff,0.4);fill.position.set(-4,2,6);scene.add(fill);
+  const top=new THREE.DirectionalLight(0xffffff,0.5);top.position.set(0,10,2);scene.add(top);
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(4.5,64),new THREE.ShadowMaterial({opacity:0.3}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-1.15;ground.receiveShadow=true;scene.add(ground);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshStandardMaterial({color:0x14161f,roughness:.5,metalness:.2}));
+  disc.rotation.x=-Math.PI/2;disc.position.y=-1.16;disc.receiveShadow=true;scene.add(disc);
+  pivot=new THREE.Group();scene.add(pivot);
+  raycaster=new THREE.Raycaster();
+}
+
+function onModel(gltf){
+  const model=gltf.scene;
+  model.traverse(o=>{
+    if(!o.isMesh)return;
+    const nm=(o.material&&o.material.name)||o.name||'';
+    if(HIDE.includes(nm)){o.visible=false;return;}
+    o.castShadow=true;o.receiveShadow=true;
+    const key=nm||('parte'+Object.keys(mats).length);
+    if(!mats[key]){
+      const m=o.material.clone();
+      m.map=null;m.normalMap=null;m.roughnessMap=null;m.metalnessMap=null;m.aoMap=null;m.emissiveMap=null;
+      m.metalness=0.0;m.roughness=0.62;
+      baseCol[key]='#'+(m.color?m.color.getHexString():'ffffff');
+      baseMap[key]=null;
+      mats[key]=m;state[key]=baseCol[key];
+    }
+    o.material=mats[key];o.userData.key=key;
+  });
+  const box=new THREE.Box3().setFromObject(model);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());
+  model.position.sub(center);
+  const maxDim=Math.max(size.x,size.y,size.z);model.scale.setScalar(2.7/maxDim);
+  pivot.add(model);
+  PARTS=Object.keys(mats);
+  console.log('AF1 PART KEYS:',PARTS.join(' | '));
+  PARTS.forEach(k=>applyColor(k,'#ffffff')); // começa como AF1 branco
+  document.getElementById('loader').style.display='none';
+  buildUI();bindInput();loop();
+}
+
+function loadModel(){
+  const wc=document.createElement('canvas');wc.width=wc.height=1;const wg=wc.getContext('2d');wg.fillStyle='#ffffff';wg.fillRect(0,0,1,1);const WHITE=wc.toDataURL('image/png');
+  const manager=new THREE.LoadingManager();
+  manager.setURLModifier(u=>/\.(png|jpe?g|jpg|webp)(\?|#|$)/i.test(u)?WHITE:u);
+  const loader=new THREE.GLTFLoader(manager);
+  loader.load(MODEL_URL,onModel,xhr=>{
+    if(xhr.lengthComputable){const pct=Math.round(xhr.loaded/xhr.total*100);document.getElementById('loaderTxt').innerHTML='Carregando o Air Force 1 3D… '+pct+'%';}
+  },err=>{document.getElementById('loader').innerHTML='Não foi possível carregar o modelo 3D.<br>Verifique a conexão com a internet.';console.error(err);});
+}
+
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(canvas.width!==Math.floor(w*devicePixelRatio)||canvas.height!==Math.floor(h*devicePixelRatio)){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}}
+
+function bindInput(){
+  function dn(e){down=true;auto=false;moved=0;const t=e.touches?e.touches[0]:e;px=t.clientX;py=t.clientY;vx=0;}
+  function mv(e){if(!down)return;const t=e.touches?e.touches[0]:e;const dx=t.clientX-px,dy=t.clientY-py;px=t.clientX;py=t.clientY;
+    moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*0.01;rx+=dy*0.006;rx=Math.max(-0.6,Math.min(0.7,rx));vx=dx*0.01;lastMove=performance.now();document.getElementById('hint').style.opacity=0;}
+  function up(e){if(down&&moved<7){const t=(e.changedTouches?e.changedTouches[0]:e);pick(t.clientX,t.clientY);}down=false;lastMove=performance.now();}
+  canvas.addEventListener('mousedown',dn);window.addEventListener('mousemove',mv);window.addEventListener('mouseup',up);
+  canvas.addEventListener('touchstart',dn,{passive:true});canvas.addEventListener('touchmove',mv,{passive:true});canvas.addEventListener('touchend',up);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(2.8,Math.min(9,dist+e.deltaY*0.008));},{passive:false});
+}
+function pick(cx,cy){const r=canvas.getBoundingClientRect();
+  const m=new THREE.Vector2(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);
+  raycaster.setFromCamera(m,cam);const hits=raycaster.intersectObjects(pivot.children,true);
+  for(const h of hits){let o=h.object;while(o&&!o.userData.key)o=o.parent;if(o&&o.userData.key){select(o.userData.key);return;}}}
+
+function loop(){requestAnimationFrame(loop);resize();
+  if(!down){if(Math.abs(vx)>0.0004){ry+=vx;vx*=0.94;}
+    if(!auto&&performance.now()-lastMove>2800&&Math.abs(vx)<=0.0004)auto=true;
+    if(auto)ry+=0.005;}
+  pivot.rotation.y=ry;pivot.rotation.x=rx;
+  cam.position.set(0,0.5,dist);cam.lookAt(0,0,0);
+  renderer.render(scene,cam);}
+
+/* ---- limpeza: estado sujo→limpo aplicado por cima da customização ---- */
+let dirt=0,dirtAnim=null; // 0 = limpo, 1 = sujo
+function hx(h){h=(''+h).replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(a,b,t){const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function grimeFor(key){return /^sole|material_11|nikeAF1_fabric_3/.test(key)?'#b8975a':'#5f5647';}
+function renderPart(key){const m=mats[key];if(!m)return;const v=state[key]||'#ffffff';const g=grimeFor(key);
+  if((''+v).indexOf('pat:')===0){if(!m.map)m.map=patTex(v.slice(4));m.color.set(mix('#ffffff',g,dirt*0.85)).convertSRGBToLinear();}
+  else{m.map=null;m.color.set(mix(v,g,dirt*0.85)).convertSRGBToLinear();}
+  m.roughness=0.62+dirt*0.33;m.needsUpdate=true;}
+function setDirt(d){dirt=Math.max(0,Math.min(1,d));PARTS.forEach(renderPart);
+  const r=document.getElementById('dirtRange');if(r)r.value=Math.round((1-dirt)*100);}
+function animDirt(target,ms){ms=ms||1100;cancelAnimationFrame(dirtAnim);const s=dirt,t0=performance.now();
+  (function step(now){const p=Math.min(1,(now-t0)/ms);const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;setDirt(s+(target-s)*e);if(p<1)dirtAnim=requestAnimationFrame(step);})(performance.now());}
+
+function applyColor(key,hex){state[key]=hex;renderPart(key);updateChips();if(current===key)reflect();}
+function applyPattern(key,kind){state[key]='pat:'+kind;const m=mats[key];if(m)m.map=patTex(kind);renderPart(key);updateChips();if(current===key)reflect();}
+function select(key){current=key;
+  Object.values(mats).forEach(m=>m.emissive&&m.emissive.set('#000000'));
+  const m=mats[key];if(m&&m.emissive){m.emissive.set('#243a00');m.emissiveIntensity=0.5;}
+  reflect();updateChips();}
+function colorDot(v){return(''+v).indexOf('pat:')===0?'#888':v;}
+function reflect(){document.getElementById('selName').textContent=LABELS[current]||current||'Clique numa parte';
+  const v=state[current]||'#fff';document.getElementById('selSwatch').style.background=(''+v).indexOf('pat:')===0?'repeating-linear-gradient(45deg,#777,#777 5px,#aaa 5px,#aaa 10px)':v;
+  document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.c===v));}
+
+function buildUI(){
+  const cEl=document.getElementById('colors');
+  COLORS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.dataset.c=c;b.title=c;
+    b.onclick=()=>{if(current){applyColor(current,c);reflect();}};cEl.appendChild(b);});
+  document.getElementById('customColor').oninput=e=>{if(current)applyColor(current,e.target.value);};
+  const pEl=document.getElementById('patterns');
+  PATTERNS.forEach(p=>{const b=document.createElement('button');b.className='pat';b.title=p.name;
+    const src=patTex(p.id).image;const img=document.createElement('canvas');img.width=img.height=128;img.getContext('2d').drawImage(src,0,0);
+    b.appendChild(img);const s=document.createElement('span');s.textContent=p.name;b.appendChild(s);
+    b.onclick=()=>{if(current)applyPattern(current,p.id);};pEl.appendChild(b);});
+  const SOLE=['sole_1','sole_2','sole_3','sole_4','material_11'];
+  const mkp=(body,swoosh,lace,sole,collar)=>{const o={Fabric_Upholstery_001a:body,Leather:swoosh,laces:lace,Fabric:(collar||body),nikeAF1_fabric_3:sole};SOLE.forEach(s=>o[s]=sole);return o;};
+  const PRESETS=[
+    {name:'Preto & branco',c:'ORIG',dots:['#fff','#15161c','#fff']},
+    {name:'Brasil',c:mkp('#ffd200','#13a538','#13a538','#1d3f8a','#ffd200'),dots:['#13a538','#ffd200','#1d3f8a']},
+    {name:'Preto',c:mkp('#ffffff','#15161c','#15161c','#ffffff','#ffffff'),dots:['#fff','#15161c','#fff']},
+    {name:'Vermelho',c:mkp('#ffffff','#e23b4e','#e23b4e','#e23b4e','#ffffff'),dots:['#e23b4e','#fff','#e23b4e']},
+    {name:'Azul',c:mkp('#ffffff','#0b2a6b','#0b2a6b','#ffffff','#2f6fed'),dots:['#0b2a6b','#fff','#2f6fed']},
+    {name:'Volt',c:mkp('#1b1d24','#c8ff2f','#c8ff2f','#1b1d24','#1b1d24'),dots:['#c8ff2f','#15161c','#c8ff2f']}
+  ];
+  const prEl=document.getElementById('presets');
+  PRESETS.forEach(pr=>{const b=document.createElement('button');b.className='preset';
+    b.innerHTML='<span class="dots">'+pr.dots.map(d=>'<i style="background:'+d+'"></i>').join('')+'</span><b>'+pr.name+'</b>';
+    b.onclick=()=>{if(pr.c==='ORIG')PARTS.forEach(k=>applyColor(k,baseCol[k]));else Object.entries(pr.c).forEach(([k,v])=>applyColor(k,v));reflect();};prEl.appendChild(b);});
+  buildChips();
+  document.getElementById('spinBtn').onclick=()=>{auto=!auto;lastMove=performance.now();};
+  document.getElementById('resetBtn').onclick=()=>{PARTS.forEach(k=>applyColor(k,'#ffffff'));setDirt(0);current=null;select(null);document.getElementById('selName').textContent='Clique numa parte';document.getElementById('selSwatch').style.background='#fff';};
+  document.getElementById('dirtRange').oninput=e=>setDirt(1-e.target.value/100);
+  document.getElementById('cleanBtn').onclick=()=>animDirt(0);
+  document.getElementById('dirtyBtn').onclick=()=>animDirt(1);
+  document.getElementById('waBtn').onclick=e=>{let t='Olá! Quero este Air Force 1 personalizado:%0A';
+    PARTS.forEach(k=>{const v=state[k]||'#fff';t+='• '+(LABELS[k]||k)+': '+((''+v).indexOf('pat:')===0?('estampa '+v.slice(4)):v)+'%0A';});
+    e.currentTarget.href='https://wa.me/5511000000000?text='+t;};
+}
+const chipsEl=document.getElementById('chips');
+function buildChips(){chipsEl.innerHTML='';PARTS.forEach(k=>{const b=document.createElement('button');b.className='chip';b.dataset.p=k;
+  b.innerHTML='<i></i>'+(LABELS[k]||k);b.onclick=()=>select(k);chipsEl.appendChild(b);});updateChips();}
+function updateChips(){chipsEl.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('active',c.dataset.p===current);
+  c.querySelector('i').style.background=colorDot(state[c.dataset.p]||'#fff');});}
+
+if(window.THREE&&THREE.GLTFLoader){initRenderer();loadModel();}
+else{document.getElementById('loader').innerHTML='Não foi possível carregar a biblioteca 3D (precisa de internet).';}
+
+/* ---- antes/depois (fotos): slider com clip-path ---- */
+(function(){const range=document.getElementById('baRange'),after=document.getElementById('baAfter'),handle=document.getElementById('baHandle');
+  if(!range)return;function upd(v){after.style.clipPath='inset(0 '+(100-v)+'% 0 0)';handle.style.left=v+'%';}
+  range.addEventListener('input',e=>upd(e.target.value));upd(50);})();
+</script>
+</body>
+</html>

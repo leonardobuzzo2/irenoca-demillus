@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>REVIVA — Lavanderia & Restauração de Tênis</title>
+<meta name="description" content="Lavanderia especializada em tênis: limpeza profunda, higienização, restauração e impermeabilização. Seu tênis como novo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0c0d12;
+    --bg-2:#111320;
+    --panel:#15172442;
+    --card:#161825;
+    --line:#242738;
+    --ink:#f4f5fb;
+    --muted:#9ea3bd;
+    --volt:#c8ff2f;        /* acento principal */
+    --volt-2:#9ddb00;
+    --cyan:#2fe3ff;
+    --white:#ffffff;
+    --radius:18px;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Archivo',sans-serif;line-height:1.02;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--volt);
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--volt);border-radius:2px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    font-weight:700;font-size:.95rem;border:none;cursor:pointer;
+    padding:15px 26px;border-radius:50px;transition:.22s;
+  }
+  .btn-volt{background:var(--volt);color:#0b0c10;box-shadow:0 10px 30px rgba(200,255,47,.25)}
+  .btn-volt:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(200,255,47,.4)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--volt);color:var(--volt)}
+  .btn-wa{background:#25d366;color:#07140c}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(37,211,102,.35)}
+
+  /* ---------- top strip ---------- */
+  .strip{
+    background:linear-gradient(90deg,var(--volt),var(--cyan));
+    color:#07120a;font-size:.78rem;font-weight:600;text-align:center;
+    padding:8px 16px;letter-spacing:.02em;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(12,13,18,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Archivo';font-weight:900;font-size:1.3rem;letter-spacing:-.03em}
+  .logo .mark{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:var(--volt);color:#0b0c10;font-size:1.15rem;
+    box-shadow:0 6px 18px rgba(200,255,47,.35);
+  }
+  .logo b{color:var(--volt)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.9rem;font-weight:500;color:var(--muted);transition:.2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .burger{display:none;background:none;border:none;color:var(--ink);cursor:pointer;flex-direction:column;gap:5px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+  .mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px 24px 22px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .mobile-menu a{padding:12px 0;color:var(--muted);border-bottom:1px solid var(--line);font-weight:500}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 40px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(900px 480px at 78% 8%, rgba(200,255,47,.14), transparent 60%),
+      radial-gradient(700px 500px at 10% 90%, rgba(47,227,255,.10), transparent 60%);
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.7rem);font-weight:900;margin:18px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--volt);position:relative}
+  .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:480px;margin-bottom:28px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+  .hero-stats .n{font-family:'Archivo';font-weight:900;font-size:2.1rem;color:var(--ink)}
+  .hero-stats .n span{color:var(--volt)}
+  .hero-stats .l{font-size:.82rem;color:var(--muted)}
+
+  /* ---------- 360 viewer ---------- */
+  .viewer-card{
+    position:relative;border-radius:26px;overflow:hidden;
+    background:
+      radial-gradient(120% 120% at 50% 18%, #1b1e30 0%, #0b0c12 70%);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    min-height:460px;
+  }
+  #stage{width:100%;height:480px;display:block;touch-action:none;cursor:grab}
+  #stage:active{cursor:grabbing}
+  .viewer-tag{
+    position:absolute;top:18px;left:18px;z-index:3;
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(10,11,16,.7);backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:50px;padding:7px 14px;
+    font-size:.74rem;font-weight:600;color:var(--volt);
+  }
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 0 rgba(200,255,47,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,47,.55)}70%{box-shadow:0 0 0 12px rgba(200,255,47,0)}100%{box-shadow:0 0 0 0 rgba(200,255,47,0)}}
+  .viewer-hint{
+    position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3;
+    font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:9px;
+    background:rgba(10,11,16,.6);backdrop-filter:blur(6px);border:1px solid var(--line);
+    padding:8px 16px;border-radius:50px;transition:.4s;
+  }
+  .viewer-hint.hide{opacity:0}
+  .swatches{position:absolute;bottom:16px;right:16px;z-index:3;display:flex;gap:9px}
+  .swatch{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff22;cursor:pointer;transition:.2s}
+  .swatch.active{border-color:var(--volt);transform:scale(1.12)}
+  .viewer-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+  .viewer-copy h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:900;margin:14px 0 16px}
+  .viewer-copy p{color:var(--muted);margin-bottom:22px}
+  .vfeat{display:flex;gap:13px;margin-bottom:16px;align-items:flex-start}
+  .vfeat .ic{flex:0 0 40px;height:40px;border-radius:11px;background:#1a1d2d;border:1px solid var(--line);display:grid;place-items:center;color:var(--volt);font-size:1.1rem}
+  .vfeat b{display:block;font-size:.98rem}
+  .vfeat span{font-size:.86rem;color:var(--muted)}
+
+  /* ---------- generic section head ---------- */
+  .sec{padding:92px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:900;margin:14px 0 14px}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+
+  /* ---------- services ---------- */
+  .services-sec{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
+  .grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;transition:.25s;position:relative;overflow:hidden;
+  }
+  .svc::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--volt);transition:.3s}
+  .svc:hover{transform:translateY(-6px);border-color:#33374d}
+  .svc:hover::after{width:100%}
+  .svc .ic{width:52px;height:52px;border-radius:14px;background:#1b1e30;display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px;color:var(--volt)}
+  .svc h3{font-size:1.18rem;margin-bottom:9px}
+  .svc p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;padding:30px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+  .step .num{font-family:'Archivo';font-weight:900;font-size:2.6rem;color:#262a3d;line-height:1}
+  .step h3{margin:10px 0 8px;font-size:1.2rem}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- before/after ---------- */
+  .ba-wrap{max-width:820px;margin:0 auto}
+  .ba{
+    position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:16/9;user-select:none;box-shadow:var(--shadow);background:#000;
+  }
+  .ba-img{position:absolute;inset:0;display:grid;place-items:center;font-family:'Archivo';font-weight:900;font-size:2rem;letter-spacing:.04em}
+  .ba-before{background:
+      repeating-linear-gradient(45deg,#2a241c,#2a241c 14px,#251f18 14px,#251f18 28px);
+    color:#7a6a4e}
+  .ba-after{background:radial-gradient(130% 130% at 30% 20%,#2b3a16,#0f1406);color:var(--volt);clip-path:inset(0 50% 0 0)}
+  .ba-label{position:absolute;top:14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;padding:5px 12px;border-radius:50px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+  .ba-label.l{left:14px;color:#b9a27a}
+  .ba-label.r{right:14px;color:var(--volt)}
+  .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--volt);z-index:4;cursor:ew-resize}
+  .ba-handle::after{content:"⟺";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--volt);color:#0b0c10;display:grid;place-items:center;font-size:1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .ba-range{position:absolute;inset:0;width:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+
+  /* ---------- pricing ---------- */
+  .pricing-sec{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column}
+  .plan.featured{border-color:var(--volt);background:linear-gradient(180deg,#191c2b,#131521);box-shadow:0 20px 50px rgba(200,255,47,.1);position:relative}
+  .plan.featured .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--volt);color:#0b0c10;font-size:.68rem;font-weight:800;letter-spacing:.12em;padding:5px 14px;border-radius:50px}
+  .plan h3{font-size:1.25rem;margin-bottom:6px}
+  .plan .price{font-family:'Archivo';font-weight:900;font-size:2.6rem;margin:6px 0 2px}
+  .plan .price small{font-size:.9rem;color:var(--muted);font-weight:500;font-family:'Inter'}
+  .plan .desc{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+  .plan ul{list-style:none;margin-bottom:24px;flex:1}
+  .plan li{padding:9px 0;font-size:.9rem;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+  .plan li::before{content:"✓";color:var(--volt);font-weight:800}
+
+  /* ---------- testimonials ---------- */
+  .tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .stars{color:var(--volt);margin-bottom:12px;letter-spacing:2px}
+  .tcard p{font-size:.95rem;margin-bottom:16px}
+  .tcard .who{display:flex;align-items:center;gap:12px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--volt),var(--cyan));display:grid;place-items:center;color:#0b0c10;font-weight:800}
+  .tcard .who b{font-size:.9rem}
+  .tcard .who span{font-size:.78rem;color:var(--muted);display:block}
+
+  /* ---------- contact ---------- */
+  .contact-sec{background:linear-gradient(135deg,#12140f,#0c0d12)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .contact-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px}
+  .cline{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .cline:last-child{border:none}
+  .cline .ic{width:44px;height:44px;border-radius:12px;background:#1b1e30;display:grid;place-items:center;color:var(--volt);font-size:1.15rem}
+  .cline b{display:block;font-size:.95rem}
+  .cline span{font-size:.85rem;color:var(--muted)}
+  .cta-panel{background:linear-gradient(135deg,var(--volt),var(--volt-2));color:#0b0c10;border-radius:20px;padding:40px}
+  .cta-panel h2{font-size:2rem;color:#0b0c10;margin-bottom:12px}
+  .cta-panel p{margin-bottom:24px;font-weight:500;opacity:.85}
+
+  /* ---------- footer ---------- */
+  footer{background:#08090d;border-top:1px solid var(--line);padding:56px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:36px}
+  .foot-grid p{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:280px}
+  .foot-grid h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  .foot-grid a{display:block;color:var(--ink);font-size:.9rem;padding:6px 0;opacity:.8}
+  .foot-grid a:hover{opacity:1;color:var(--volt)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.82rem}
+  .note{background:#14160f;border:1px dashed #3a4027;color:#c9d49b;font-size:.82rem;border-radius:12px;padding:12px 16px;margin-top:18px}
+
+  /* ---------- floating wa ---------- */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 10px 30px rgba(37,211,102,.45);animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:920px){
+    .nav-links{display:none}
+    .nav-cta .btn-ghost{display:none}
+    .burger{display:flex}
+    .hero-grid,.viewer-wrap,.contact-grid{grid-template-columns:1fr}
+    .grid-services,.steps,.plans,.tcards{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    #stage{height:380px}
+    .hero{padding:48px 0 20px}
+  }
+  @media(max-width:520px){
+    .hero-stats{gap:22px}
+    .cta-panel,.contact-box{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+<div class="strip">⚡ Coleta e entrega em toda a Grande São Paulo &nbsp;•&nbsp; Seu tênis pronto em até 48h</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark">◎</span> RE<b>VIVA</b>
+    </a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#viewer">360°</a>
+      <a href="#antes-depois">Antes &amp; Depois</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#viewer" class="btn btn-ghost">Ver em 360°</a>
+      <a href="https://wa.me/5511000000000" class="btn btn-volt">Pedir coleta</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#servicos">Serviços</a>
+    <a href="#viewer">Ver em 360°</a>
+    <a href="#antes-depois">Antes &amp; Depois</a>
+    <a href="#planos">Planos</a>
+    <a href="#contato">Contato</a>
+    <a href="https://wa.me/5511000000000" style="color:var(--volt)">WhatsApp →</a>
+  </div>
+</header>
+
+<a name="top"></a>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow">Lavanderia especializada em tênis</span>
+      <h1>Seu tênis<br><em>como novo.</em><br>De verdade.</h1>
+      <p class="lead">Limpeza profunda, higienização, restauração e impermeabilização feitas à mão por quem entende de sneaker. Buscamos, cuidamos e devolvemos impecável.</p>
+      <div class="hero-ctas">
+        <a href="#viewer" class="btn btn-volt">Girar um tênis em 360° ↻</a>
+        <a href="https://wa.me/5511000000000" class="btn btn-ghost">Agendar coleta</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="n">+8<span>mil</span></div><div class="l">pares revividos</div></div>
+        <div><div class="n">48<span>h</span></div><div class="l">prazo médio</div></div>
+        <div><div class="n">4,9<span>★</span></div><div class="l">avaliação dos clientes</div></div>
+      </div>
+    </div>
+    <div class="reveal in">
+      <div class="viewer-card" id="hero-card">
+        <div class="viewer-tag"><span class="pulse"></span> Modelo 3D interativo</div>
+        <canvas id="stage"></canvas>
+        <div class="viewer-hint" id="hint">🖱️ Arraste para girar 360° · role para dar zoom</div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 360 explanation -->
+<section class="sec" id="viewer">
+  <div class="wrap viewer-wrap">
+    <div class="reveal">
+      <div class="viewer-card">
+        <div class="viewer-tag"><span class="pulse"></span> Arraste-me</div>
+        <canvas id="stage2"></canvas>
+        <div class="viewer-hint">↻ 360° real · gira em qualquer direção</div>
+      </div>
+    </div>
+    <div class="viewer-copy reveal">
+      <span class="eyebrow">O diferencial do site</span>
+      <h2>Mostre cada par em 360°</h2>
+      <p>Imagine o cliente girando o próprio tênis na tela, vendo a sola, o cabedal e cada detalhe antes e depois do serviço. É a vitrine que transforma visita em pedido.</p>
+      <div class="vfeat"><div class="ic">↻</div><div><b>Rotação livre</b><span>Arraste com o mouse ou o dedo — gira 360° em tempo real, sem recarregar.</span></div></div>
+      <div class="vfeat"><div class="ic">🎨</div><div><b>Troca de cores</b><span>Visualize o mesmo modelo em várias cores com um clique (veja os botões no visualizador).</span></div></div>
+      <div class="vfeat"><div class="ic">🔍</div><div><b>Zoom nos detalhes</b><span>Aproxime para mostrar o solado, as costuras e o acabamento restaurado.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services-sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">O que fazemos</span>
+      <h2>Serviços sob medida para cada par</h2>
+      <p>Do casual do dia a dia ao hype guardado na caixa — cada tênis recebe o tratamento certo.</p>
+    </div>
+    <div class="grid-services">
+      <div class="svc reveal"><div class="ic">🧼</div><h3>Limpeza profunda</h3><p>Higienização completa de cabedal, entressola e cadarços com produtos específicos por material.</p></div>
+      <div class="svc reveal"><div class="ic">✨</div><h3>Restauração</h3><p>Recuperação de cor, repintura de solado amarelado e reparo de descolamentos e pequenos rasgos.</p></div>
+      <div class="svc reveal"><div class="ic">🛡️</div><h3>Impermeabilização</h3><p>Proteção nanotecnológica contra água e manchas, preservando o material por muito mais tempo.</p></div>
+      <div class="svc reveal"><div class="ic">🦠</div><h3>Higienização antibacteriana</h3><p>Eliminação de odores e bactérias com ozônio — por dentro e por fora, sem agredir o material.</p></div>
+      <div class="svc reveal"><div class="ic">👟</div><h3>Lavagem de solado</h3><p>Deep clean do outsole, removendo sujeira entranhada e devolvendo o branco original.</p></div>
+      <div class="svc reveal"><div class="ic">🎨</div><h3>Customização &amp; pintura</h3><p>Personalização e repintura artística para deixar o par com a sua cara.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Simples assim</span>
+      <h2>Como funciona</h2>
+      <p>Você nem precisa sair de casa. A gente cuida de tudo.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Você agenda</h3><p>Chama no WhatsApp e escolhe o melhor horário. Nós buscamos o par na sua porta.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>A gente revive</h3><p>Cada tênis é tratado à mão por especialistas, com o serviço ideal para o material dele.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Chega impecável</h3><p>Devolvemos limpo, protegido e com cheirinho de novo — em até 48h, direto pra você.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="sec" id="antes-depois">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Resultado real</span>
+      <h2>Antes &amp; Depois</h2>
+      <p>Arraste a alça para comparar. (Substitua por fotos reais dos trabalhos da loja.)</p>
+    </div>
+    <div class="ba-wrap reveal">
+      <div class="ba" id="ba">
+        <div class="ba-img ba-before">ANTES</div>
+        <div class="ba-img ba-after" id="baAfter">DEPOIS</div>
+        <span class="ba-label l">ANTES</span>
+        <span class="ba-label r">DEPOIS</span>
+        <div class="ba-handle" id="baHandle"></div>
+        <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" aria-label="Comparar antes e depois" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec pricing-sec" id="planos">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Planos</span>
+      <h2>Escolha o cuidado ideal</h2>
+      <p>Valores ilustrativos — ajuste conforme a tabela da loja.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Essencial</h3>
+        <div class="price">R$49<small>/par</small></div>
+        <div class="desc">Para o tênis do dia a dia.</div>
+        <ul><li>Limpeza externa completa</li><li>Lavagem de cadarços</li><li>Secagem controlada</li><li>Prazo de 72h</li></ul>
+        <a href="https://wa.me/5511000000000" class="btn btn-ghost">Pedir agora</a>
+      </div>
+      <div class="plan featured reveal">
+        <span class="badge">MAIS PEDIDO</span>
+        <h3>Completo</h3>
+        <div class="price">R$89<small>/par</small></div>
+        <div class="desc">Limpeza + proteção que dura.</div>
+        <ul><li>Tudo do Essencial</li><li>Higienização antibacteriana</li><li>Lavagem profunda de solado</li><li>Impermeabilização</li><li>Prazo de 48h</li></ul>
+        <a href="https://wa.me/5511000000000" class="btn btn-volt">Pedir agora</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Restauração</h3>
+        <div class="price">R$149<small>/par</small></div>
+        <div class="desc">Para reviver os clássicos.</div>
+        <ul><li>Tudo do Completo</li><li>Repintura de solado</li><li>Recuperação de cor</li><li>Reparos e colagem</li><li>Avaliação personalizada</li></ul>
+        <a href="https://wa.me/5511000000000" class="btn btn-ghost">Pedir agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Quem confia</span>
+      <h2>O que dizem os clientes</h2>
+    </div>
+    <div class="tcards">
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p>“Mandei um AF1 que eu já tinha desistido. Voltou parecendo da loja. Surreal o resultado.”</p><div class="who"><div class="avatar">R</div><div><b>Rafael M.</b><span>Pinheiros, SP</span></div></div></div>
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p>“A coleta em casa salva demais. Rápido, caprichado e o cheiro de novo é real. Virei cliente fixo.”</p><div class="who"><div class="avatar">J</div><div><b>Juliana P.</b><span>Tatuapé, SP</span></div></div></div>
+      <div class="tcard reveal"><div class="stars">★★★★★</div><p>“Restauraram um Jordan antigo que era do meu pai. Trabalho de artista. Recomendo de olhos fechados.”</p><div class="who"><div class="avatar">D</div><div><b>Diego S.</b><span>Santo André, SP</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact-sec" id="contato">
+  <div class="wrap contact-grid">
+    <div class="contact-box reveal">
+      <span class="eyebrow">Fale com a gente</span>
+      <h2 style="font-size:1.8rem;margin:14px 0 20px">Onde nos encontrar</h2>
+      <div class="cline"><div class="ic">📍</div><div><b>Atendimento</b><span>Grande São Paulo — coleta e entrega</span></div></div>
+      <div class="cline"><div class="ic">💬</div><div><b>WhatsApp</b><span>(11) 0000-0000</span></div></div>
+      <div class="cline"><div class="ic">🕑</div><div><b>Horário</b><span>Seg a Sáb, 9h às 19h</span></div></div>
+      <div class="cline"><div class="ic">📸</div><div><b>Instagram</b><span>@revivatenis</span></div></div>
+    </div>
+    <div class="cta-panel reveal">
+      <h2>Pronto pra reviver seus tênis?</h2>
+      <p>Mande uma foto do par no WhatsApp e receba um orçamento na hora. A coleta é por nossa conta.</p>
+      <a href="https://wa.me/5511000000000" class="btn btn-wa" style="background:#0b0c10;color:var(--volt)">💬 Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="mark">◎</span> RE<b>VIVA</b></a>
+        <p>Lavanderia e restauração de tênis em São Paulo. Cada par tratado como peça única.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="#servicos">Serviços</a>
+        <a href="#viewer">Ver em 360°</a>
+        <a href="#antes-depois">Antes &amp; Depois</a>
+        <a href="#planos">Planos</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="https://wa.me/5511000000000">WhatsApp</a>
+        <a href="#">@revivatenis</a>
+        <a href="#">contato@reviva.com.br</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 REVIVA — Protótipo de site. Nome e logo são placeholders.</span>
+      <span>Feito como demonstração 360°</span>
+    </div>
+    <div class="note">⚠️ Protótipo/conceito. "REVIVA" é um nome fictício de exemplo — troque pelo nome, logo, textos, preços e fotos reais da loja do seu amigo. O tênis 3D é um modelo estilizado; dá para substituir por fotos reais em 360° ou por um modelo do próprio par.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5511000000000" class="fab" aria-label="WhatsApp">💬</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------------- menu + reveal + before/after ---------------- */
+const burger=document.getElementById('burger'), mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{const o=mm.style.display==='flex';mm.style.display=o?'none':'flex';});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.style.display='none'));
+
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+(function(){
+  const range=document.getElementById('baRange'),after=document.getElementById('baAfter'),handle=document.getElementById('baHandle');
+  function upd(v){after.style.clipPath=`inset(0 ${100-v}% 0 0)`;handle.style.left=v+'%';}
+  range.addEventListener('input',e=>upd(e.target.value));upd(50);
+})();
+
+/* ---------------- 360 sneaker (Three.js) ---------------- */
+const COLORWAYS=[
+  {name:'Volt',   upper:0xf3f4f6, toe:0xe9ebf0, sole:0xc8ff2f, accent:0x15161c, lace:0x15161c, swatch:'#c8ff2f'},
+  {name:'Blackout',upper:0x1c1e26, toe:0x14151b, sole:0x101117, accent:0xc8ff2f, lace:0x2a2d39, swatch:'#17181e'},
+  {name:'Ice',    upper:0xe9f6ff, toe:0xd7edff, sole:0x2fe3ff, accent:0x0e2a33, lace:0x0e2a33, swatch:'#2fe3ff'},
+  {name:'Rosa',   upper:0xfff0f6, toe:0xffe0ee, sole:0xff5ca0, accent:0x3a1226, lace:0x3a1226, swatch:'#ff5ca0'},
+];
+
+function buildSneaker(colors){
+  const g=new THREE.Group();
+  const matFab=c=>new THREE.MeshStandardMaterial({color:c,roughness:.72,metalness:.04});
+  const matRub=c=>new THREE.MeshStandardMaterial({color:c,roughness:.45,metalness:.08});
+  const matAcc=c=>new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.1});
+
+  // ---- sole via extruded side profile ----
+  const sh=new THREE.Shape();
+  const pts=[[-2.0,0.16],[-1.2,0.04],[-0.2,0.0],[0.8,0.03],[1.6,0.12],[2.05,0.33],[2.12,0.56],
+             [1.7,0.6],[0.6,0.54],[-0.5,0.55],[-1.5,0.6],[-1.95,0.66],[-2.12,0.44]];
+  sh.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++) sh.lineTo(pts[i][0],pts[i][1]);
+  sh.closePath();
+  const soleGeo=new THREE.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:true,bevelThickness:.16,bevelSize:.16,bevelSegments:4,steps:1});
+  soleGeo.translate(0,0,-0.75);
+  const sole=new THREE.Mesh(soleGeo,matRub(colors.sole));
+  sole.castShadow=true;sole.receiveShadow=true;g.add(sole);
+
+  // thin outsole line
+  const outsole=new THREE.Mesh(soleGeo.clone(),matRub(colors.accent));
+  outsole.scale.set(1,0.34,1.02);outsole.position.y=-0.02;outsole.castShadow=true;g.add(outsole);
+
+  // ---- upper body ----
+  const body=new THREE.Mesh(new THREE.SphereGeometry(1,40,32),matFab(colors.upper));
+  body.scale.set(1.5,0.82,0.86);body.position.set(-0.05,1.02,0);body.castShadow=true;g.add(body);
+  // toe cap
+  const toe=new THREE.Mesh(new THREE.SphereGeometry(1,36,28),matFab(colors.toe));
+  toe.scale.set(0.82,0.66,0.84);toe.position.set(1.28,0.78,0);toe.castShadow=true;g.add(toe);
+  // heel counter
+  const heel=new THREE.Mesh(new THREE.SphereGeometry(1,36,28),matFab(colors.upper));
+  heel.scale.set(0.8,0.96,0.84);heel.position.set(-1.5,1.12,0);heel.castShadow=true;g.add(heel);
+
+  // ankle collar (opening ring) + dark inside
+  const collar=new THREE.Mesh(new THREE.TorusGeometry(0.56,0.17,16,40),matFab(colors.upper));
+  collar.rotation.x=Math.PI/2;collar.rotation.z=0.12;collar.position.set(-0.85,1.72,0);collar.scale.set(1,1.25,1);collar.castShadow=true;g.add(collar);
+  const inside=new THREE.Mesh(new THREE.CircleGeometry(0.5,32),new THREE.MeshStandardMaterial({color:colors.accent,roughness:.9,side:THREE.DoubleSide}));
+  inside.rotation.x=-Math.PI/2+0.18;inside.position.set(-0.85,1.68,0);g.add(inside);
+
+  // tongue
+  const tongue=new THREE.Mesh(new THREE.SphereGeometry(1,24,20),matFab(colors.toe));
+  tongue.scale.set(0.5,0.3,0.6);tongue.position.set(-0.1,1.55,0);tongue.rotation.z=-0.5;tongue.castShadow=true;g.add(tongue);
+
+  // laces: eyelets + crossing bands
+  const laceMat=matAcc(colors.lace);
+  for(let i=0;i<4;i++){
+    const x=0.45-i*0.42, y=1.3+i*0.1;
+    [-0.42,0.42].forEach(z=>{
+      const e=new THREE.Mesh(new THREE.TorusGeometry(0.08,0.03,10,18),laceMat);
+      e.position.set(x,y,z);e.rotation.y=Math.PI/2;g.add(e);
+    });
+    if(i<3){
+      const band=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.95,10),laceMat);
+      band.position.set(x-0.2,y+0.14,0);band.rotation.x=Math.PI/2;band.rotation.z=0.5;g.add(band);
+      const band2=band.clone();band2.rotation.z=-0.5;g.add(band2);
+    }
+  }
+
+  // side swoosh (tube curve) both sides
+  function swoosh(z){
+    const curve=new THREE.CatmullRomCurve3([
+      new THREE.Vector3(1.4,0.66,z),new THREE.Vector3(0.6,0.82,z),
+      new THREE.Vector3(-0.3,1.02,z),new THREE.Vector3(-1.15,0.78,z),
+      new THREE.Vector3(-1.5,0.5,z)
+    ]);
+    const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,40,0.085,10,false),matAcc(colors.accent));
+    tube.castShadow=true;g.add(tube);
+  }
+  swoosh(0.9);swoosh(-0.9);
+
+  // heel pull tab
+  const tab=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.3,0.42),matAcc(colors.accent));
+  tab.position.set(-1.95,1.5,0);tab.castShadow=true;g.add(tab);
+
+  g.position.y=0.1;
+  return g;
+}
+
+/* ---- generic rotating viewer ---- */
+function createViewer(canvasId,opts={}){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas||!window.THREE) return null;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputEncoding=THREE.sRGBEncoding;
+
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(42,1,0.1,100);
+  let dist=opts.dist||9;
+  cam.position.set(3.4,2.6,dist);cam.lookAt(0,0.9,0);
+
+  // lights
+  scene.add(new THREE.HemisphereLight(0xdfe6ff,0x0a0b10,0.85));
+  const key=new THREE.DirectionalLight(0xffffff,1.25);
+  key.position.set(5,8,6);key.castShadow=true;
+  key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=1;key.shadow.camera.far=30;
+  key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;
+  key.shadow.bias=-0.0004;scene.add(key);
+  const rim=new THREE.DirectionalLight(0xc8ff2f,0.55);rim.position.set(-6,3,-5);scene.add(rim);
+  const fill=new THREE.PointLight(0x2fe3ff,0.45,40);fill.position.set(-4,2,5);scene.add(fill);
+
+  // ground disc + soft shadow
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(6.2,64),new THREE.ShadowMaterial({opacity:0.32}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-0.02;ground.receiveShadow=true;scene.add(ground);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(3.4,64),new THREE.MeshStandardMaterial({color:0x14161f,roughness:.6,metalness:.2}));
+  disc.rotation.x=-Math.PI/2;disc.position.y=-0.03;disc.receiveShadow=true;scene.add(disc);
+
+  const pivot=new THREE.Group();scene.add(pivot);
+  let model=null;
+  function setModel(m){if(model)pivot.remove(model);model=m;pivot.add(model);}
+
+  function resize(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(canvas.width!==w*devicePixelRatio||canvas.height!==h*devicePixelRatio){
+      renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    }
+  }
+
+  // interaction
+  let rx=0.12,ry=-0.5,auto=true,vx=0,down=false,px=0,py=0,lastMove=0;
+  function pdown(e){down=true;auto=false;px=(e.touches?e.touches[0].clientX:e.clientX);py=(e.touches?e.touches[0].clientY:e.clientY);vx=0;}
+  function pmove(e){
+    if(!down)return;
+    const x=(e.touches?e.touches[0].clientX:e.clientX),y=(e.touches?e.touches[0].clientY:e.clientY);
+    const dx=x-px,dy=y-py;px=x;py=y;
+    ry+=dx*0.01;rx+=dy*0.006;rx=Math.max(-0.5,Math.min(0.7,rx));
+    vx=dx*0.01;lastMove=performance.now();
+    if(opts.onInteract)opts.onInteract();
+  }
+  function pup(){down=false;lastMove=performance.now();}
+  canvas.addEventListener('mousedown',pdown);window.addEventListener('mousemove',pmove);window.addEventListener('mouseup',pup);
+  canvas.addEventListener('touchstart',pdown,{passive:true});canvas.addEventListener('touchmove',pmove,{passive:true});canvas.addEventListener('touchend',pup);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(6,Math.min(14,dist+e.deltaY*0.01));},{passive:false});
+
+  function loop(){
+    requestAnimationFrame(loop);resize();
+    if(down){/* following pointer */}
+    else{
+      if(Math.abs(vx)>0.0005){ry+=vx;vx*=0.94;}
+      if(!auto && performance.now()-lastMove>2600 && Math.abs(vx)<=0.0005) auto=true;
+      if(auto) ry+=0.0045;
+    }
+    pivot.rotation.y=ry;pivot.rotation.x=rx;
+    cam.position.set(Math.sin(0)*3.4,2.6,dist);cam.lookAt(0,0.9,0);
+    renderer.render(scene,cam);
+  }
+  loop();
+  return {setModel,scene};
+}
+
+(function init(){
+  if(!window.THREE){console.warn('Three.js não carregou');return;}
+  let idx=0;
+  const v1=createViewer('stage',{dist:9,onInteract:()=>document.getElementById('hint').classList.add('hide')});
+  const v2=createViewer('stage2',{dist:9.5});
+  if(v1)v1.setModel(buildSneaker(COLORWAYS[0]));
+  if(v2)v2.setModel(buildSneaker(COLORWAYS[1]));
+
+  // swatches
+  const sw=document.getElementById('swatches');
+  COLORWAYS.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='swatch'+(i===0?' active':'');b.style.background=c.swatch;b.title=c.name;
+    b.addEventListener('click',()=>{
+      idx=i;document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));b.classList.add('active');
+      if(v1)v1.setModel(buildSneaker(COLORWAYS[i]));
+    });
+    sw.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
