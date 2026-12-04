@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cortex · Sala de Operações dos Agentes</title>
+<style>
+  :root {
+    --bg: #0b0f17; --bg2: #0e141f; --panel: #141b29; --panel2: #182134;
+    --border: #243143; --text: #e8eef7; --muted: #8b97a8; --faint: #5b6675;
+    --green: #35d07f; --blue: #4a9eff; --purple: #a98bff; --amber: #ffb545; --red: #ff6b6b;
+    --shadow: 0 8px 24px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(1200px 600px at 80% -10%, #16203200, #0b0f17), var(--bg);
+    color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  header.top { display: flex; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--bg2), transparent); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--blue), var(--purple)); font-size: 20px; color: #fff; box-shadow: var(--shadow); }
+  .brand h1 { font-size: 16px; margin: 0; }
+  .brand p { font-size: 12px; margin: 2px 0 0; color: var(--muted); }
+  .live { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--border); padding: 7px 12px; border-radius: 999px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+  .dot.on { background: var(--green); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(53,208,127,.5)} 70%{box-shadow:0 0 0 7px rgba(53,208,127,0)} 100%{box-shadow:0 0 0 0 rgba(53,208,127,0)} }
+  .clock { font-variant-numeric: tabular-nums; font-size: 13px; }
+
+  .tabs { display: flex; gap: 6px; padding: 14px 24px 0; }
+  .tab { font-size: 13px; color: var(--muted); background: transparent; border: 1px solid transparent; padding: 9px 16px; border-radius: 10px 10px 0 0; cursor: pointer; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); background: var(--panel); border-color: var(--border); border-bottom-color: var(--panel); }
+
+  .stats { display: flex; gap: 12px; padding: 16px 24px 0; flex-wrap: wrap; }
+  .stat { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; min-width: 130px; }
+  .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .stat .v { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+  .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 4px 2px 12px; }
+  .layout { display: grid; grid-template-columns: 1.7fr 1fr; gap: 18px; padding: 18px 24px 32px; align-items: start; }
+  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+
+  .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--border); border-radius: 16px; padding: 16px; position: relative; overflow: hidden; transition: border-color .3s; }
+  .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent, var(--faint)); opacity: .9; }
+  .card.working { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+  .card.working::after { content: ""; position: absolute; inset: -40% -40% auto auto; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+  .card-head { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 21px; background: #0d1420; border: 2px solid var(--accent, var(--faint)); flex-shrink: 0; }
+  .who { flex: 1; min-width: 0; }
+  .who .name { font-weight: 700; font-size: 15px; }
+  .who .role { font-size: 12px; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+  .status.working { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, var(--border)); }
+  .task { margin: 14px 0 12px; font-size: 13px; line-height: 1.45; min-height: 38px; }
+  .task .lbl { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; display: block; margin-bottom: 3px; }
+  .metrics { display: flex; gap: 16px; border-top: 1px solid var(--border); padding-top: 12px; flex-wrap: wrap; }
+  .metrics .m { font-size: 12px; color: var(--muted); }
+  .metrics .m b { color: var(--text); font-size: 15px; display: block; font-variant-numeric: tabular-nums; }
+
+  .feed { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 10px 6px 10px 10px; max-height: 70vh; overflow: auto; }
+  .feed-row { display: flex; gap: 10px; padding: 9px 8px; border-radius: 10px; align-items: flex-start; }
+  .feed-row:hover { background: var(--panel2); }
+  .feed-ic { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; background: #0d1420; border: 1px solid var(--border); flex-shrink: 0; }
+  .feed-body { min-width: 0; flex: 1; }
+  .feed-body .fw { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+  .feed-body .fw b { color: var(--text); font-weight: 600; }
+  .feed-body .ft { font-size: 13px; margin-top: 2px; word-break: break-word; }
+  .feed-time { color: var(--faint); font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); font-size: 13px; padding: 24px; text-align: center; }
+
+  .mwrap { padding: 18px 24px 40px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; align-items: start; }
+  @media (max-width: 920px) { .mwrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 40px; align-items: center; gap: 10px; margin: 9px 0; font-size: 13px; }
+  .bar-track { background: #0d1420; border-radius: 8px; height: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 8px; transition: width .5s; }
+  .bar-val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .demand { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: var(--panel2); }
+  .demand-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .demand-title { font-size: 14px; font-weight: 600; }
+  .badge { font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+  .badge.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, var(--border)); }
+  .badge.run { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); }
+  .badge.rew { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, var(--border)); }
+  .demand-meta { display: flex; gap: 18px; margin-top: 10px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .demand-meta b { color: var(--text); }
+  .durbar { margin-top: 10px; height: 8px; background: #0d1420; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+  .durbar > div { height: 100%; background: linear-gradient(90deg, var(--blue), var(--purple)); }
+  .chips { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .chip { font-size: 11px; color: var(--muted); background: #0d1420; border: 1px solid var(--border); padding: 3px 8px; border-radius: 999px; }
+
+  .office-bar { display: flex; align-items: center; gap: 14px; padding: 14px 24px 0; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .office-bar .k { color: var(--text); font-weight: 600; }
+  #office-wrap { margin: 14px 24px 28px; height: calc(100vh - 230px); min-height: 460px; background: #11161f;
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(0,0,0,.4); }
+  #office { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+
+  .hidden { display: none; }
+  .scroll::-webkit-scrollbar { width: 10px; }
+  .scroll::-webkit-scrollbar-thumb { background: #223; border-radius: 10px; border: 2px solid var(--panel); }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" id="brandLogo">🧠</div>
+      <div><h1 id="brandName">Cortex</h1><p id="brandTagline">Sala de Operações dos Agentes</p></div>
+    </div>
+    <div class="live">
+      <span class="pill"><span id="liveDot" class="dot"></span><span id="liveTxt">conectando…</span></span>
+      <span class="clock" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="office">🏢 Escritório</button>
+    <button class="tab" data-tab="ops">Operações</button>
+    <button class="tab" data-tab="met">Métricas</button>
+  </div>
+
+  <section id="view-office">
+    <div class="office-bar">
+      <span><span id="oWork" class="k">0</span> trabalhando</span><span>·</span>
+      <span><span id="oIdle" class="k">0</span> ociosos</span><span>·</span>
+      <span><span id="oTeam" class="k">0</span> funcionários</span><span>·</span>
+      <span><span id="oDem" class="k">0</span> demandas</span>
+      <span style="margin-left:auto; color:var(--faint)">Trabalhando? Fica na sua sala. Ocioso? Vai ao café, à copa e conversa com a equipe ☕💬</span>
+    </div>
+    <div id="office-wrap"><canvas id="office"></canvas></div>
+  </section>
+
+  <section id="view-ops" class="hidden">
+    <div class="stats">
+      <div class="stat"><div class="k">Demandas</div><div class="v" id="sDemandas">0</div></div>
+      <div class="stat"><div class="k">Ações executadas</div><div class="v" id="sAcoes">0</div></div>
+      <div class="stat"><div class="k">Agentes ativos</div><div class="v" id="sAtivos">0</div></div>
+      <div class="stat"><div class="k">Equipe</div><div class="v" id="sEquipe">0</div></div>
+      <div class="stat"><div class="k">Última atividade</div><div class="v" id="sUltima" style="font-size:18px;color:var(--muted)">—</div></div>
+    </div>
+    <main class="layout">
+      <div><div class="section-title">Equipe</div><div class="grid" id="team"></div></div>
+      <div><div class="section-title">Feed de atividade</div><div class="feed scroll" id="feed"><div class="empty">Aguardando a primeira demanda…</div></div></div>
+    </main>
+  </section>
+
+  <section id="view-met" class="hidden">
+    <div class="stats">
+      <div class="stat"><div class="k">Concluídas</div><div class="v" id="mDone">0</div></div>
+      <div class="stat"><div class="k">Em andamento</div><div class="v" id="mRun">0</div></div>
+      <div class="stat"><div class="k">Tempo médio</div><div class="v" id="mAvg" style="font-size:20px">—</div></div>
+      <div class="stat"><div class="k">Retrabalhos</div><div class="v" id="mRew">0</div></div>
+    </div>
+    <div class="mwrap">
+      <div class="panel"><div class="section-title" style="margin-top:0">Ações por agente</div><div id="agentBars"></div></div>
+      <div><div class="section-title">Demandas</div><div id="demands"><div class="empty">Sem demandas ainda.</div></div></div>
+    </div>
+  </section>
+
+<script>
+/* ===================== config / equipe ===================== */
+let CONFIG = { nome: 'Cortex', tagline: 'Sala de Operações dos Agentes', icone: '🧠' };
+let TEAM = {}, ORDER = [];
+const DEFAULT = { nome: '?', cargo: 'Agente', emoji: '🤖', cor: '#5b6675', ordem: 99 };
+function teamOf(id) { if (TEAM[id]) return TEAM[id]; const t = { ...DEFAULT, id, nome: id.charAt(0).toUpperCase() + id.slice(1) }; TEAM[id] = t; ORDER.push(id); return t; }
+async function loadConfig() {
+  try { const r = await fetch('/api/config', { cache: 'no-store' }); CONFIG = { ...CONFIG, ...await r.json() }; } catch {}
+  document.title = CONFIG.nome + ' · ' + CONFIG.tagline;
+  document.getElementById('brandLogo').textContent = CONFIG.icone || '🧠';
+  document.getElementById('brandName').textContent = CONFIG.nome;
+  document.getElementById('brandTagline').textContent = CONFIG.tagline;
+}
+async function loadTeam() {
+  try { const r = await fetch('/api/team', { cache: 'no-store' }); const arr = await r.json(); TEAM = {}; ORDER = []; for (const a of arr) { TEAM[a.id] = a; ORDER.push(a.id); } } catch {}
+}
+
+function freshState() { const s = {}; for (const id of ORDER) s[id] = { ...TEAM[id], id, status: 'ocioso', task: '—', acoes: 0, demandas: 0, lastTs: null }; return s; }
+function reduceEvents(events) {
+  const state = freshState();
+  const ensure = (id) => { if (!state[id]) { teamOf(id); state[id] = { ...TEAM[id], id, status: 'ocioso', task: '—', acoes: 0, demandas: 0, lastTs: null }; } return state[id]; };
+  const feed = []; let active = [], demandas = 0, acoes = 0, lastTs = null;
+  const curOwner = () => active.length ? active[active.length - 1] : 'orquestrador';
+  for (const e of events) {
+    lastTs = e.ts || lastTs; const t = e.type; const owner = curOwner();
+    let feedOwner = owner, icon = teamOf(owner).emoji;
+    if (t === 'UserPromptSubmit') { demandas++; const o = ensure('orquestrador'); o.status = 'trabalhando'; o.task = e.summary; o.demandas++; o.lastTs = e.ts; feedOwner = 'orquestrador'; icon = '📨'; }
+    else if (t === 'PreToolUse' && (e.tool === 'Task' || e.tool === 'Agent') && e.subagent) { if (!active.includes(e.subagent)) active.push(e.subagent); const a = ensure(e.subagent); a.status = 'trabalhando'; a.task = (e.summary || '').replace(/^Delegou para [^:]+:\s*/, '').replace(/^(Agent|Task)$/, '').trim() || 'em andamento'; a.lastTs = e.ts; const o = ensure('orquestrador'); o.status = 'trabalhando'; o.task = 'Coordenando ' + a.nome; feedOwner = e.subagent; icon = '🤝'; }
+    else if (t === 'PreToolUse' || t === 'PostToolUse') { const o = ensure(owner); o.status = 'trabalhando'; o.lastTs = e.ts; if (t === 'PreToolUse') { o.acoes++; acoes++; o.task = e.summary || o.task; } feedOwner = owner; icon = o.emoji; if (t === 'PostToolUse') continue; }
+    else if (t === 'SubagentStop') { const done = active.shift(); if (done && state[done]) { state[done].status = 'ocioso'; state[done].task = 'Concluído'; state[done].lastTs = e.ts; feedOwner = done; icon = '✅'; } const o = ensure('orquestrador'); o.status = 'trabalhando'; o.task = active.length ? 'Coordenando equipe' : 'Consolidando resultado'; }
+    else if (t === 'Stop') { for (const id in state) state[id].status = 'ocioso'; ensure('orquestrador').task = 'Demanda concluída'; active = []; feedOwner = 'orquestrador'; icon = '🏁'; }
+    else { continue; }
+    feed.push({ ts: e.ts, ownerId: feedOwner, icon, text: e.summary || t });
+  }
+  const ativos = Object.values(state).filter((a) => a.status === 'trabalhando').length;
+  return { state, feed, demandas, acoes, ativos, lastTs };
+}
+function computeDemands(events) {
+  const out = []; let cur = null, active = null, sawRevisor = false;
+  for (const e of events) {
+    if (e.type === 'UserPromptSubmit') { if (cur) out.push(cur); cur = { titulo: e.summary, inicio: e.ts, fim: null, acoes: 0, agentes: new Set(), retrabalhos: 0, status: 'em andamento' }; active = null; sawRevisor = false; }
+    else if (!cur) { continue; }
+    else if (e.type === 'PreToolUse' && e.tool === 'Task' && e.subagent) { cur.agentes.add(e.subagent); if ((e.subagent === 'desenvolvedor' || e.subagent.startsWith('senior-')) && sawRevisor) { cur.retrabalhos++; sawRevisor = false; } active = e.subagent; }
+    else if (e.type === 'PreToolUse') { cur.acoes++; }
+    else if (e.type === 'SubagentStop') { if (active === 'revisor') sawRevisor = true; active = null; }
+    else if (e.type === 'Stop') { cur.fim = e.ts; cur.status = 'concluída'; out.push(cur); cur = null; active = null; sawRevisor = false; }
+  }
+  if (cur) out.push(cur);
+  return out.map((d) => ({ ...d, agentes: [...d.agentes], dur: (d.fim ? new Date(d.fim).getTime() : Date.now()) - new Date(d.inicio).getTime() }));
+}
+
+/* ===================== helpers ===================== */
+function rel(ts) { if (!ts) return ''; const s = Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 1000)); if (s < 60) return 'há ' + s + 's'; const m = Math.round(s / 60); if (m < 60) return 'há ' + m + 'min'; const h = Math.round(m / 60); if (h < 24) return 'há ' + h + 'h'; return 'há ' + Math.round(h / 24) + 'd'; }
+function durfmt(ms) { const s = Math.round(ms / 1000); const m = Math.floor(s / 60); const ss = s % 60; return m ? m + 'm ' + ss + 's' : ss + 's'; }
+function hhmmss(ts) { try { return new Date(ts).toLocaleTimeString('pt-BR'); } catch { return ''; } }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function trunc(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+/* ===================== render: operações ===================== */
+function renderOps(data) {
+  document.getElementById('sDemandas').textContent = data.demandas;
+  document.getElementById('sAcoes').textContent = data.acoes;
+  document.getElementById('sAtivos').textContent = data.ativos;
+  document.getElementById('sEquipe').textContent = ORDER.length;
+  document.getElementById('sUltima').textContent = data.lastTs ? rel(data.lastTs) : '—';
+  document.getElementById('team').innerHTML = ORDER.map((id) => {
+    const a = data.state[id]; if (!a) return ''; const working = a.status === 'trabalhando';
+    return `<div class="card ${working ? 'working' : ''}" style="--accent:${a.cor}"><div class="card-head"><div class="avatar">${a.emoji}</div><div class="who"><div class="name">${esc(a.nome)}</div><div class="role">${esc(a.cargo)}</div></div><span class="status ${working ? 'working' : ''}"><span class="dot ${working ? 'on' : ''}"></span>${working ? 'Trabalhando' : 'Ocioso'}</span></div><div class="task"><span class="lbl">Atividade atual</span>${esc(a.task)}</div><div class="metrics"><div class="m"><b>${a.acoes}</b>ações</div>${id === 'orquestrador' ? `<div class="m"><b>${a.demandas}</b>demandas</div>` : ''}<div class="m"><b>${a.lastTs ? rel(a.lastTs) : '—'}</b>última ação</div></div></div>`;
+  }).join('');
+  const feedEl = document.getElementById('feed');
+  if (!data.feed.length) { feedEl.innerHTML = '<div class="empty">Aguardando a primeira demanda…</div>'; return; }
+  feedEl.innerHTML = data.feed.slice(-60).reverse().map((r) => { const t = TEAM[r.ownerId]; return `<div class="feed-row"><div class="feed-ic">${r.icon}</div><div class="feed-body"><div class="fw"><b>${t ? esc(t.nome) : '—'}</b><span class="feed-time">${hhmmss(r.ts)}</span></div><div class="ft">${esc(r.text)}</div></div></div>`; }).join('');
+}
+
+/* ===================== render: métricas ===================== */
+function renderMet(state, demands) {
+  const done = demands.filter((d) => d.status === 'concluída'); const run = demands.filter((d) => d.status === 'em andamento'); const rew = demands.reduce((a, d) => a + d.retrabalhos, 0);
+  document.getElementById('mDone').textContent = done.length; document.getElementById('mRun').textContent = run.length; document.getElementById('mRew').textContent = rew;
+  document.getElementById('mAvg').textContent = done.length ? durfmt(done.reduce((a, d) => a + d.dur, 0) / done.length) : '—';
+  const maxAc = Math.max(1, ...ORDER.map((id) => state[id] ? state[id].acoes : 0));
+  document.getElementById('agentBars').innerHTML = ORDER.map((id) => { const a = state[id]; if (!a) return ''; const w = Math.round((a.acoes / maxAc) * 100); return `<div class="bar-row"><span>${a.emoji} ${esc(a.nome)}</span><span class="bar-track"><span class="bar-fill" style="width:${w}%;background:${a.cor}"></span></span><span class="bar-val">${a.acoes}</span></div>`; }).join('');
+  const maxDur = Math.max(1, ...demands.map((d) => d.dur)); const el = document.getElementById('demands');
+  if (!demands.length) { el.innerHTML = '<div class="empty">Sem demandas ainda.</div>'; return; }
+  el.innerHTML = demands.slice().reverse().map((d) => { const cls = d.status === 'concluída' ? 'done' : 'run'; const lbl = d.status === 'concluída' ? 'Concluída' : 'Em andamento'; return `<div class="demand"><div class="demand-head"><div class="demand-title">${esc(d.titulo)}</div><span class="badge ${cls}">${lbl}</span></div><div class="demand-meta"><span>⏱️ <b>${durfmt(d.dur)}</b></span><span>⚡ <b>${d.acoes}</b> ações</span><span>👥 <b>${d.agentes.length}</b> agentes</span>${d.retrabalhos ? `<span class="badge rew">↩︎ ${d.retrabalhos} retrabalho${d.retrabalhos > 1 ? 's' : ''}</span>` : ''}</div><div class="durbar"><div style="width:${Math.round((d.dur / maxDur) * 100)}%"></div></div><div class="chips">${d.agentes.map((id) => `<span class="chip">${teamOf(id).emoji} ${esc(teamOf(id).nome)}</span>`).join('')}</div></div>`; }).join('');
+}
+
+/* ===================== ESCRITÓRIO (pixel art, salas individuais) ===================== */
+const Office = (() => {
+  const T = 10, COLS = 40, ROWS = 26, ROOM = { w: COLS * T, h: ROWS * T };
+  const SKINS = ['#f1c9a5', '#e6b58c', '#c68642', '#8d5524', '#ffd9b3', '#a9683d'];
+  const HAIRS = ['#2b2b2b', '#5a3825', '#9a6a3a', '#141414', '#6b4f2a', '#b5651d', '#7a4b8c'];
+  const TALK = ['Bora revisar 👀', 'Build passou!', 'Viu a PR?', 'Bom deploy?', 'Tá no bug ainda', 'Sprint acabando…', 'Merge limpo 👌', 'Qual a prioridade?', 'Boa, hein!', 'Café tá pronto ☕'];
+  let canvas, ctx, grid = [], zone = [], rooms = {}, chars = {}, social = [], builtFor = 0, lastTs = 0;
+
+  const hash = (id) => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const pick = (arr, id) => arr[hash(id) % arr.length];
+  const shade = (hex, amt) => { let h = hex.replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); let r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); r = Math.max(0, Math.min(255, r + amt)); g = Math.max(0, Math.min(255, g + amt)); b = Math.max(0, Math.min(255, b + amt)); return `rgb(${r},${g},${b})`; };
+  const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  const ell = (x, y, rx, ry, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill(); };
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+  const inb = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;
+  const floorAt = (c, r) => inb(c, r) && grid[r][c] === 0;
+  const ctr = (c, r) => ({ x: c * T + T / 2, y: r * T + T / 2 });
+  const tileAt = (X, Y) => ({ c: Math.floor(X / T), r: Math.floor(Y / T) });
+  function nearestFloor(c, r) { if (floorAt(c, r)) return { c, r }; for (let rad = 1; rad < 7; rad++) for (let dr = -rad; dr <= rad; dr++) for (let dc = -rad; dc <= rad; dc++) if (floorAt(c + dc, r + dr)) return { c: c + dc, r: r + dr }; return { c, r }; }
+
+  function bfs(s, g) {
+    s = nearestFloor(s.c, s.r); g = nearestFloor(g.c, g.r);
+    const key = (c, r) => r * COLS + c; const q = [s]; const prev = new Map(); prev.set(key(s.c, s.r), null); let head = 0;
+    while (head < q.length) { const cur = q[head++]; if (cur.c === g.c && cur.r === g.r) break; for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nc = cur.c + dc, nr = cur.r + dr; if (floorAt(nc, nr) && !prev.has(key(nc, nr))) { prev.set(key(nc, nr), cur); q.push({ c: nc, r: nr }); } } }
+    if (!prev.has(key(g.c, g.r))) return [];
+    const path = []; let cur = g; while (cur) { path.push(cur); cur = prev.get(key(cur.c, cur.r)); } path.reverse(); return path;
+  }
+
+  function buildMap() {
+    grid = Array.from({ length: ROWS }, () => Array(COLS).fill(1));
+    zone = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+    const carve = (c0, r0, c1, r1, z) => { for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (inb(c, r)) { grid[r][c] = 0; zone[r][c] = z || 1; } };
+    for (const rowc of [7, 8, 14, 15, 21, 22]) carve(1, rowc, 38, rowc, 1); // corredores horizontais (2 de altura)
+    carve(1, 7, 1, 25, 1); carve(38, 7, 38, 25, 1);                          // corredores laterais
+    carve(1, 23, 38, 25, 1);                                                  // copa / área comum
+    rooms = {};
+    for (let idx = 0; idx < 12; idx++) { const i = idx % 4, j = Math.floor(idx / 4), cb = 2 + i * 9, rb = 2 + j * 7; carve(cb + 1, rb + 1, cb + 7, rb + 3, 2); grid[rb + 4][cb + 4] = 0; zone[rb + 4][cb + 4] = 1; rooms['cell' + idx] = { cb, rb }; }
+    social = [ctr(5, 24), ctr(10, 24), ctr(15, 23), ctr(20, 24), ctr(24, 23), ctr(29, 24), ctr(34, 24), ctr(37, 24)];
+  }
+
+  function build() {
+    canvas = document.getElementById('office'); if (!canvas) return; ctx = canvas.getContext('2d'); buildMap();
+    const cells = {};
+    ORDER.slice(0, 12).forEach((id, idx) => { const i = idx % 4, j = Math.floor(idx / 4), cb = 2 + i * 9, rb = 2 + j * 7; cells[id] = { desk: ctr(cb + 4, rb + 3), deskTop: ctr(cb + 4, rb + 1), door: ctr(cb + 4, rb + 5), signX: (cb + 4) * T + T / 2, signY: (rb + 4) * T, working: false }; });
+    rooms = cells; chars = {};
+    for (const id of ORDER) {
+      const rm = rooms[id]; const home = rm ? rm.desk : ctr(20, 24); const hh = hash(id);
+      chars[id] = { id, nome: TEAM[id].nome, cargo: TEAM[id].cargo, emoji: TEAM[id].emoji, cor: TEAM[id].cor, skin: pick(SKINS, id), hair: pick(HAIRS, id + 'h'), hairStyle: hh % 3, glasses: (hh % 4 === 0), seed: hh % 97, x: home.x, y: home.y, path: null, pathIdx: 0, facing: 'down', moving: false, frame: 0, animPhase: Math.random() * 2, state: 'idle', stTimer: 0, working: false, task: '', smalltalk: '', chatting: false };
+    }
+    builtFor = ORDER.length;
+  }
+
+  function setTarget(p, dest) { const path = bfs(tileAt(p.x, p.y), tileAt(dest.x, dest.y)).map((t) => ctr(t.c, t.r)); path.push(dest); p.path = path; p.pathIdx = 0; }
+
+  function sync(state) {
+    if (!canvas) return; if (builtFor !== ORDER.length) build();
+    for (const id in chars) {
+      const p = chars[id], st = state[id], working = !!(st && st.status === 'trabalhando'); p.task = st ? st.task : ''; p.working = working;
+      if (rooms[id]) rooms[id].working = working;
+      if (working) { if (p.state !== 'work') { p.state = 'work'; if (rooms[id]) setTarget(p, rooms[id].desk); } }
+      else { if (p.state !== 'idle') { p.state = 'idle'; p.stTimer = 0; } }
+    }
+  }
+
+  function upd(p, dt, now) {
+    if (p.path && p.pathIdx < p.path.length) {
+      const t = p.path[p.pathIdx], dx = t.x - p.x, dy = t.y - p.y, d = Math.hypot(dx, dy);
+      if (d > 1) { const sp = 34 * dt, m = Math.min(sp, d); p.x += dx / d * m; p.y += dy / d * m; p.moving = true; p.animPhase += dt; p.facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'); }
+      else { p.pathIdx++; if (p.pathIdx >= p.path.length) { p.path = null; p.moving = false; } }
+    } else {
+      p.moving = false;
+      if (p.state === 'work') { p.facing = 'up'; }
+      else if (now > p.stTimer) { p.stTimer = now + 2600 + Math.random() * 4200; const dest = (Math.random() < 0.72 || !rooms[p.id]) ? social[Math.floor(Math.random() * social.length)] : rooms[p.id].door; setTarget(p, dest); }
+    }
+    p.frame = (p.moving && Math.floor(p.animPhase * 7) % 2) ? 1 : 0;
+  }
+
+  function socialPass(now) {
+    const arr = Object.values(chars).filter((p) => p.state === 'idle' && !p.moving); for (const p of arr) p.chatting = false;
+    for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) { const a = arr[i], b = arr[j]; if (Math.hypot(a.x - b.x, a.y - b.y) < 34) { const bucket = Math.floor(now / 2800); a.chatting = true; b.chatting = true; a.smalltalk = TALK[(bucket + a.seed) % TALK.length]; b.smalltalk = TALK[(bucket + 1 + b.seed) % TALK.length]; } }
+  }
+
+  function drawMap(now) {
+    R(0, 0, ROOM.w, ROOM.h, '#1b2030');
+    for (let r = 2; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === 0) { const alt = ((c + r) % 2) === 0; R(c * T, r * T, T, T, zone[r][c] === 2 ? (alt ? '#2b2f3c' : '#282c38') : (alt ? '#242a36' : '#222734')); }
+    for (let r = 2; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === 1) { R(c * T, r * T, T, T, '#2c3444'); R(c * T, r * T, T, 2, '#394357'); }
+    // fachada
+    R(0, 0, ROOM.w, 20, '#161c28'); R(0, 18, ROOM.w, 2, '#0f1420');
+    for (const wx of [52, 170, 288]) { const g = ctx.createLinearGradient(0, 3, 0, 16); g.addColorStop(0, '#2b4a74'); g.addColorStop(1, '#6a93c4'); ctx.fillStyle = g; ctx.fillRect(wx, 3, 40, 13); R(wx + 30, 6, 4, 4, '#ffe08a'); R(wx + 8, 11, 8, 2, '#cfe0f2'); ctx.strokeStyle = '#0e1420'; ctx.lineWidth = 1; ctx.strokeRect(wx, 3, 40, 13); R(wx + 19, 3, 2, 13, '#0e1420'); }
+    const nm = CONFIG.nome || 'Cortex'; R(ROOM.w / 2 - 34, 3, 68, 14, '#0e1420'); ctx.fillStyle = '#8fd0ff'; ctx.font = '700 10px ui-sans-serif, system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText((CONFIG.icone || '') + ' ' + nm, ROOM.w / 2, 11); ctx.textBaseline = 'alphabetic';
+    const ccx = ROOM.w - 16, ccy = 10; ell(ccx, ccy, 5, 5, '#e8edf5'); const dd = new Date(), mm = dd.getMinutes(), hh = (dd.getHours() % 12) + mm / 60, ha = (hh / 12) * Math.PI * 2 - Math.PI / 2, ma = (mm / 60) * Math.PI * 2 - Math.PI / 2; ctx.strokeStyle = '#0e1420'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx + Math.cos(ha) * 2.5, ccy + Math.sin(ha) * 2.5); ctx.moveTo(ccx, ccy); ctx.lineTo(ccx + Math.cos(ma) * 4, ccy + Math.sin(ma) * 4); ctx.stroke();
+    // mesas das salas
+    for (const id in rooms) { const rm = rooms[id]; const x = rm.deskTop.x, y = rm.deskTop.y + 3; R(x - 13, y - 3, 26, 5, '#6a4a2f'); R(x - 13, y - 3, 26, 1, '#7d5736'); R(x - 5, y - 9, 10, 6, '#2a2f3a'); if (rm.working) { R(x - 4, y - 8, 8, 4, '#0e1b14'); R(x - 3, y - 7, 5, 1, '#6cf0a8'); R(x - 3, y - 5, 6, 1, '#5ea0ff'); } else { R(x - 4, y - 8, 8, 4, '#141b27'); } R(x - 1, y - 3, 2, 1, '#1b2230'); }
+    // copa
+    drawCopa(now);
+  }
+
+  function drawCopa(now) {
+    const by = 23 * T; // y base da copa
+    // tapete
+    rr(150, by + 2, 90, 26, 6); ctx.fillStyle = '#263150'; ctx.fill();
+    // máquina de café (esq)
+    R(28, by + 2, 14, 16, '#3b4252'); R(30, by + 4, 10, 5, '#1b2230'); const blink = (Math.floor(now / 600) % 2) ? '#ff6b6b' : '#4b5566'; R(38, by + 11, 2, 2, blink); R(31, by + 14, 6, 2, '#6a4a2f');
+    // bebedouro (dir)
+    R(ROOM.w - 40, by + 2, 9, 16, '#cfd8e6'); R(ROOM.w - 39, by + 4, 7, 6, '#7fd0ff'); R(ROOM.w - 39, by + 12, 7, 2, '#9aa7b8');
+    // sofá
+    R(150, by + 16, 44, 10, '#3a4a6b'); R(150, by + 13, 44, 4, '#44557a'); R(150, by + 16, 3, 10, '#44557a'); R(191, by + 16, 3, 10, '#44557a');
+    // mesa redonda + cadeiras
+    ell(258, by + 14, 11, 7, '#5a4330'); ell(258, by + 14, 9, 5, '#6a4e38'); R(245, by + 12, 3, 3, '#2c3444'); R(269, by + 12, 3, 3, '#2c3444'); R(256, by + 22, 3, 3, '#2c3444');
+    // plantas
+    for (const px of [20, ROOM.w - 20]) { R(px - 3, by + 18, 6, 6, '#7a4a2a'); R(px - 6, by + 8, 12, 11, '#2f8f5b'); R(px - 3, by + 4, 6, 8, '#3fae71'); }
+  }
+
+  function drawPerson(p, now) {
+    const x = Math.round(p.x), y = Math.round(p.y), col = p.cor, dk = shade(col, -45), lt = shade(col, 35), up = p.facing === 'up' || (p.working && !p.moving), mv = p.moving, h = p.hair;
+    ell(x, y, 7, 2.4, 'rgba(0,0,0,.22)');
+    const pants = '#2c3340', s1 = mv && p.frame ? 1 : 0, s2 = mv && !p.frame ? 1 : 0;
+    R(x - 3, y - 7 + s1, 3, 5 - s1, pants); R(x + 1, y - 7 + s2, 3, 5 - s2, pants);
+    R(x - 3, y - 2, 3, 2, '#171b22'); R(x + 1, y - 2, 3, 2, '#171b22');
+    R(x - 5, y - 16, 10, 10, dk); R(x - 4, y - 15, 8, 8, col); R(x - 4, y - 15, 8, 1, lt);
+    if (up) { const tb = Math.floor(now / 130) % 2; R(x - 5, y - 13, 2, 4, col); R(x + 3, y - 13, 2, 4, col); R(x - 5, y - 9 - tb, 2, 1, p.skin); R(x + 3, y - 9 - (1 - tb), 2, 1, p.skin); }
+    else { const sw = mv ? (p.frame ? 1 : -1) : 0; R(x - 6, y - 14 + sw, 2, 6, col); R(x + 4, y - 14 - sw, 2, 6, col); R(x - 6, y - 8 + sw, 2, 1, p.skin); R(x + 4, y - 8 - sw, 2, 1, p.skin); }
+    R(x - 4, y - 23, 8, 8, shade(p.skin, -55)); R(x - 3, y - 22, 6, 6, p.skin);
+    R(x - 3, y - 23, 6, 2, h); R(x - 3, y - 22, 1, 3, h); R(x + 2, y - 22, 1, 3, h);
+    if (p.hairStyle === 1) { R(x - 3, y - 22, 1, 5, h); R(x + 2, y - 22, 1, 5, h); }
+    if (p.hairStyle === 2) { R(x + 2, y - 25, 3, 3, h); }
+    if (up) { R(x - 3, y - 22, 6, 5, h); }
+    else { R(x - 2, y - 19, 1, 1, '#15171c'); R(x + 1, y - 19, 1, 1, '#15171c'); R(x - 1, y - 17, 2, 1, shade(p.skin, -45)); if (p.glasses) R(x - 2, y - 19, 4, 1, 'rgba(210,220,235,.9)'); }
+    if (p.working) ell(x, y - 28, 3, 1.4, 'rgba(53,208,127,.45)');
+  }
+
+  function drawLabels(scale) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    const f1 = Math.max(8, Math.round(scale * 2.0)), f2 = Math.max(7, Math.round(scale * 1.7));
+    for (const id in rooms) {
+      const rm = rooms[id], t = TEAM[id]; if (!t) continue; const sx = rm.signX * scale, sy = rm.signY * scale, l1 = t.emoji + ' ' + t.nome;
+      ctx.font = `600 ${f1}px ui-sans-serif`; const w1 = ctx.measureText(l1).width; ctx.font = `${f2}px ui-sans-serif`; const w2 = ctx.measureText(t.cargo).width;
+      const w = Math.max(w1, w2) + 10, bh = f1 + f2 + 7, bx = sx - w / 2, by = sy;
+      ctx.fillStyle = 'rgba(8,12,20,.86)'; rr(bx, by, w, bh, 3); ctx.fill(); ctx.fillStyle = t.cor; ctx.fillRect(bx, by + 2, 2, bh - 4);
+      ctx.font = `600 ${f1}px ui-sans-serif`; ctx.fillStyle = rm.working ? '#dff7ea' : '#e4e9f2'; ctx.fillText(l1, sx + 1, by + f1 + 1);
+      ctx.font = `${f2}px ui-sans-serif`; ctx.fillStyle = '#8b97a8'; ctx.fillText(t.cargo, sx + 1, by + f1 + f2 + 3);
+    }
+    for (const id in chars) {
+      const p = chars[id], sx = p.x * scale, sy = p.y * scale;
+      ctx.font = `600 ${f2}px ui-sans-serif`; const nw = ctx.measureText(p.nome).width + 8;
+      ctx.fillStyle = 'rgba(8,12,20,.6)'; rr(sx - nw / 2, sy + scale * 1.5, nw, f2 + 5, 3); ctx.fill();
+      ctx.fillStyle = p.working ? '#dff7ea' : '#cdd6e3'; ctx.fillText(p.nome, sx, sy + scale * 1.5 + f2 + 1);
+      let bub = null, bcol = p.cor;
+      if (p.working && p.task && p.task !== '—' && p.task !== 'Concluído') bub = trunc(p.task, 24);
+      else if (p.chatting && p.smalltalk) { bub = '💬 ' + p.smalltalk; bcol = '#6f7d90'; }
+      if (bub) { ctx.font = `${f2}px ui-sans-serif`; const bw = ctx.measureText(bub).width + 12, cx = sx, cy = sy - scale * 22; ctx.fillStyle = 'rgba(16,22,34,.95)'; ctx.strokeStyle = bcol; ctx.lineWidth = 1; rr(cx - bw / 2, cy - (f2 + 8), bw, f2 + 8, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#eef2f8'; ctx.fillText(bub, cx, cy - 6); ctx.fillStyle = 'rgba(16,22,34,.95)'; ctx.fillRect(cx - 2, cy - 4, 4, 4); }
+    }
+  }
+
+  function frame(ts) {
+    requestAnimationFrame(frame); if (!canvas) return; const wrap = document.getElementById('office-wrap');
+    if (!wrap || wrap.offsetParent === null) { lastTs = ts; return; }
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0); lastTs = ts;
+    const cw = wrap.clientWidth, ch = wrap.clientHeight; if (!cw || !ch) return;
+    let scale = Math.max(1, Math.floor(Math.min(cw / ROOM.w, ch / ROOM.h))); scale = Math.min(scale, 6);
+    if (canvas.width !== ROOM.w * scale || canvas.height !== ROOM.h * scale) { canvas.width = ROOM.w * scale; canvas.height = ROOM.h * scale; }
+    ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, ROOM.w, ROOM.h);
+    drawMap(ts);
+    for (const id in chars) upd(chars[id], dt, ts);
+    socialPass(ts);
+    const arr = Object.values(chars).sort((a, b) => a.y - b.y); for (const p of arr) drawPerson(p, ts);
+    const g = ctx.createRadialGradient(ROOM.w / 2, ROOM.h / 2, ROOM.h * 0.34, ROOM.w / 2, ROOM.h / 2, ROOM.w * 0.74); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.32)'); ctx.fillStyle = g; ctx.fillRect(0, 0, ROOM.w, ROOM.h);
+    drawLabels(scale);
+  }
+
+  function start() { if (!canvas) build(); requestAnimationFrame(frame); }
+  return { build, sync, start };
+})();
+
+/* ===================== tabs ===================== */
+document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b === btn)); const tab = btn.dataset.tab;
+  document.getElementById('view-office').classList.toggle('hidden', tab !== 'office');
+  document.getElementById('view-ops').classList.toggle('hidden', tab !== 'ops');
+  document.getElementById('view-met').classList.toggle('hidden', tab !== 'met');
+}));
+
+/* ===================== loop ===================== */
+async function tick() {
+  try {
+    const res = await fetch('/api/events', { cache: 'no-store' }); const events = await res.json();
+    const data = reduceEvents(events); renderOps(data); renderMet(data.state, computeDemands(events)); Office.sync(data.state);
+    const idle = ORDER.length - data.ativos;
+    document.getElementById('oWork').textContent = data.ativos; document.getElementById('oIdle').textContent = idle < 0 ? 0 : idle;
+    document.getElementById('oTeam').textContent = ORDER.length; document.getElementById('oDem').textContent = data.demandas;
+    const dot = document.getElementById('liveDot'), txt = document.getElementById('liveTxt'); const last = events.length ? new Date(events[events.length - 1].ts).getTime() : 0; const isFresh = Date.now() - last < 20000;
+    dot.className = 'dot ' + (isFresh ? 'on' : ''); txt.textContent = isFresh ? 'Ao vivo' : (events.length ? 'Aguardando atividade' : 'Sem eventos');
+  } catch { document.getElementById('liveDot').className = 'dot'; document.getElementById('liveTxt').textContent = 'Servidor offline'; }
+}
+
+setInterval(() => { document.getElementById('clock').textContent = new Date().toLocaleTimeString('pt-BR'); }, 1000);
+(async () => { await loadConfig(); await loadTeam(); Office.build(); Office.start(); tick(); setInterval(tick, 1500); })();
+</script>
+</body>
+</html>
