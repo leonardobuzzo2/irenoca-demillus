@@ -9,5 +9,6 @@
   "senior-react":  { "nome": "Bruno",    "cargo": "Dev Sênior · React",       "emoji": "⚛️", "cor": "#61dafb", "ordem": 7 },
   "senior-node":   { "nome": "Felipe",   "cargo": "Dev Sênior · Node",        "emoji": "🟢", "cor": "#83cd29", "ordem": 8 },
   "senior-dotnet": { "nome": "André",    "cargo": "Dev Sênior · .NET",        "emoji": "🔷", "cor": "#a179dc", "ordem": 9 },
-  "senior-python": { "nome": "Juliana",  "cargo": "Dev Sênior · Python",      "emoji": "🐍", "cor": "#ffd43b", "ordem": 10 }
+  "senior-python": { "nome": "Juliana",  "cargo": "Dev Sênior · Python",      "emoji": "🐍", "cor": "#ffd43b", "ordem": 10 },
+  "ui-ux":         { "nome": "Sofia",    "cargo": "Designer de UI/UX",        "emoji": "🎨", "cor": "#ff8fd0", "ordem": 11 }
 }

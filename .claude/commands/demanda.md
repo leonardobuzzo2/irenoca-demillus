@@ -8,7 +8,7 @@ Conduza esta demanda como **orquestrador** da equipe, delegando aos subagentes (
 
 1. **Planejar** — subagente `planejador`: entender a demanda e produzir o plano. Não prossiga sem um plano.
 2. **Arquitetar** *(só se a demanda for complexa ou mexer em vários módulos)* — subagente `arquiteto`: definir o desenho técnico.
-3. **Implementar** — escolha o dev conforme a **stack** do projeto: `senior-react` (front React), `senior-node` (Node/TS), `senior-dotnet` (C#/.NET) ou `senior-python` (Python); use o `desenvolvedor` genérico quando a stack não for específica. Execute o plano e rode os testes.
+3. **Implementar** — escolha o dev conforme a **stack** do projeto: `senior-react` (front React), `senior-node` (Node/TS), `senior-dotnet` (C#/.NET) ou `senior-python` (Python); use o `desenvolvedor` genérico quando a stack não for específica. Em demandas de **interface/experiência**, acione o `ui-ux` (Designer de UI/UX) para desenhar e refinar a UI — hierarquia, consistência, acessibilidade e responsividade —, antes do dev quando for desenho ou depois para o ajuste visual. Execute o plano e rode os testes.
 4. **Revisar** — subagente `revisor`: revisar o resultado. Se pedir **retrabalho**, volte ao dev e revise de novo.
 5. **Segurança** *(se tocar auth, dados sensíveis ou entradas externas)* — subagente `seguranca`.
 6. **Documentar** — subagente `documentador`: atualizar README/docs/changelog.
