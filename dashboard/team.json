@@ -1,13 +1,13 @@
 {
-  "orquestrador":  { "nome": "Orquestrador",  "cargo": "Gerente de Operações",   "emoji": "🧭", "cor": "#4a9eff", "ordem": 0 },
-  "arquiteto":     { "nome": "Arquiteto",      "cargo": "Arquiteto de Software",   "emoji": "🏛️", "cor": "#4ad3d3", "ordem": 1 },
-  "planejador":    { "nome": "Planejador",     "cargo": "Analista de Requisitos",  "emoji": "📐", "cor": "#a98bff", "ordem": 2 },
-  "desenvolvedor": { "nome": "Desenvolvedor",  "cargo": "Engenheiro de Software",   "emoji": "💻", "cor": "#35d07f", "ordem": 3 },
-  "revisor":       { "nome": "Revisor",        "cargo": "QA / Code Review",         "emoji": "🔍", "cor": "#ffb545", "ordem": 4 },
-  "seguranca":     { "nome": "Segurança",      "cargo": "Segurança (AppSec)",       "emoji": "🛡️", "cor": "#ff6b6b", "ordem": 5 },
-  "documentador":  { "nome": "Documentador",   "cargo": "Documentação",             "emoji": "📝", "cor": "#9aa7b8", "ordem": 6 },
-  "senior-react":  { "nome": "React",          "cargo": "Dev Sênior · React",       "emoji": "⚛️", "cor": "#61dafb", "ordem": 7 },
-  "senior-node":   { "nome": "Node",           "cargo": "Dev Sênior · Node",        "emoji": "🟢", "cor": "#83cd29", "ordem": 8 },
-  "senior-dotnet": { "nome": ".NET",           "cargo": "Dev Sênior · .NET",        "emoji": "🔷", "cor": "#a179dc", "ordem": 9 },
-  "senior-python": { "nome": "Python",         "cargo": "Dev Sênior · Python",      "emoji": "🐍", "cor": "#ffd43b", "ordem": 10 }
+  "orquestrador":  { "nome": "Helena",   "cargo": "Gerente de Operações",   "emoji": "🧭", "cor": "#4a9eff", "ordem": 0 },
+  "arquiteto":     { "nome": "Rafael",   "cargo": "Arquiteto de Software",   "emoji": "🏛️", "cor": "#4ad3d3", "ordem": 1 },
+  "planejador":    { "nome": "Beatriz",  "cargo": "Analista de Requisitos",  "emoji": "📐", "cor": "#a98bff", "ordem": 2 },
+  "desenvolvedor": { "nome": "Lucas",    "cargo": "Engenheiro de Software",   "emoji": "💻", "cor": "#35d07f", "ordem": 3 },
+  "revisor":       { "nome": "Camila",   "cargo": "QA / Code Review",         "emoji": "🔍", "cor": "#ffb545", "ordem": 4 },
+  "seguranca":     { "nome": "Diego",    "cargo": "Segurança (AppSec)",       "emoji": "🛡️", "cor": "#ff6b6b", "ordem": 5 },
+  "documentador":  { "nome": "Mariana",  "cargo": "Documentação",             "emoji": "📝", "cor": "#9aa7b8", "ordem": 6 },
+  "senior-react":  { "nome": "Bruno",    "cargo": "Dev Sênior · React",       "emoji": "⚛️", "cor": "#61dafb", "ordem": 7 },
+  "senior-node":   { "nome": "Felipe",   "cargo": "Dev Sênior · Node",        "emoji": "🟢", "cor": "#83cd29", "ordem": 8 },
+  "senior-dotnet": { "nome": "André",    "cargo": "Dev Sênior · .NET",        "emoji": "🔷", "cor": "#a179dc", "ordem": 9 },
+  "senior-python": { "nome": "Juliana",  "cargo": "Dev Sênior · Python",      "emoji": "🐍", "cor": "#ffd43b", "ordem": 10 }
 }
