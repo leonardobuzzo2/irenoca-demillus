@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { FaDownload, FaWhatsapp, FaBookOpen, FaExternalLinkAlt } from 'react-icons/fa';
 import { edicoesRevista, edicaoAtual, REVISTA_TODAS_EDICOES_URL, type EdicaoRevista } from '../../data/revista';
+import { linkWhatsApp } from '../../data/contato';
 import RevistaFlip from '../Revista';
 import styles from './styles.module.css';
 
-const WHATSAPP_REVISTA_URL =
-  'https://wa.me/5511944669394?text=Ol%C3%A1!%20Gostaria%20de%20receber%20o%20cat%C3%A1logo%20por%20WhatsApp.';
+const WHATSAPP_REVISTA_URL = linkWhatsApp('Olá! Gostaria de receber o catálogo por WhatsApp.');
 
 const Catalogo = () => {
   const [aberta, setAberta] = useState<EdicaoRevista | null>(null);

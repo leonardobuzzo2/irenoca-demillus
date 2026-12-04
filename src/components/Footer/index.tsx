@@ -21,7 +21,7 @@ const Footer = () => {
             <a href={CONTATO.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <FaWhatsapp />
             </a>
-            <a href="https://vt.tiktok.com/ZSs1TAjRy/" target="_blank" rel="noopener noreferrer" aria-label="Loja no TikTok Shop">
+            <a href={CONTATO.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="Loja no TikTok Shop">
               <FaTiktok />
             </a>
             <a href="https://lista.mercadolivre.com.br/_CustId_226992186_PrCategId_AD" target="_blank" rel="noopener noreferrer" aria-label="Mercado Livre">

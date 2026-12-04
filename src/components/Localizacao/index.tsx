@@ -1,5 +1,6 @@
 import { FaWhatsapp, FaInstagram, FaShoppingBag, FaEnvelope, FaHeadset, FaShareAlt } from 'react-icons/fa';
 import { FaTiktok } from 'react-icons/fa6';
+import { CONTATO, linkWhatsApp } from '../../data/contato';
 import styles from './styles.module.css';
 
 const groups = [
@@ -11,7 +12,7 @@ const groups = [
         icon: <FaWhatsapp />,
         label: 'WhatsApp',
         desc: '(11) 94466-9394',
-        href: 'https://wa.me/5511944669394?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Irenoca%20Demillus.',
+        href: linkWhatsApp('Olá! Gostaria de saber mais sobre os produtos da Irenoca Demillus.'),
       },
       {
         icon: <FaEnvelope />,
@@ -35,7 +36,7 @@ const groups = [
         icon: <FaTiktok />,
         label: 'TikTok',
         desc: 'Nossa loja no TikTok Shop',
-        href: 'https://vt.tiktok.com/ZSs1TAjRy/',
+        href: CONTATO.tiktokUrl,
       },
     ],
   },

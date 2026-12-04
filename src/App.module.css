@@ -1,0 +1,25 @@
+.disclaimer {
+  background: var(--color-primary);
+  color: #fff;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(0.9rem, 0.8rem + 0.5vw, 1.1rem);
+  font-weight: 500;
+  padding: 0.8rem 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.45;
+  border-bottom: 3px solid var(--color-accent);
+}
+
+.disclaimerStrong {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.disclaimerStrongPlain {
+  font-weight: 700;
+}

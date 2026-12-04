@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, type CSSProperties, type ReactNode } from 'react';
 import { FaWhatsapp, FaBookOpen, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { CONTATO } from '../../data/contato';
 import styles from './styles.module.css';
 
 type Slide = {
@@ -84,6 +85,8 @@ const Hero = () => {
 
   useEffect(() => {
     if (paused) return;
+    // Pausa o avanço automático para quem prefere menos movimento.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(next, 5500);
     return () => clearInterval(t);
   }, [paused, next]);
@@ -118,7 +121,7 @@ const Hero = () => {
             <FaBookOpen /> Veja o Catálogo
           </a>
           <a
-            href="https://wa.me/5511944669394"
+            href={CONTATO.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.btnSecondary}

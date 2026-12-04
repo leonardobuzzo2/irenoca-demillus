@@ -1,6 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { FaInstagram, FaFacebookF, FaWhatsapp, FaShoppingBag, FaBars, FaTimes } from 'react-icons/fa';
 import { FaTiktok } from 'react-icons/fa6';
+import { CONTATO } from '../../data/contato';
 import styles from './styles.module.css';
 
 const navLinks = [
@@ -15,8 +16,8 @@ const navLinks = [
 const socialLinks = [
   { href: 'https://www.instagram.com/irenocademillus', label: 'Instagram', Icon: FaInstagram },
   { href: 'https://www.facebook.com/ConsultoraIrenocaDeMillus', label: 'Facebook', Icon: FaFacebookF },
-  { href: 'https://wa.me/5511944669394', label: 'WhatsApp', Icon: FaWhatsapp },
-  { href: 'https://www.tiktok.com/@irenoca.demillus', label: 'TikTok', Icon: FaTiktok },
+  { href: CONTATO.whatsappUrl, label: 'WhatsApp', Icon: FaWhatsapp },
+  { href: CONTATO.tiktokUrl, label: 'TikTok', Icon: FaTiktok },
   { href: 'https://lista.mercadolivre.com.br/_CustId_226992186_PrCategId_AD', label: 'Mercado Livre', Icon: FaShoppingBag },
 ];
 

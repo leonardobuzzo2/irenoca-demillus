@@ -1,5 +1,6 @@
 import { FaWhatsapp, FaInstagram, FaFacebookF, FaShoppingBag, FaEnvelope } from 'react-icons/fa';
 import { FaTiktok } from 'react-icons/fa6';
+import { CONTATO, linkWhatsApp } from '../../data/contato';
 import styles from './styles.module.css';
 
 const Contato = () => {
@@ -13,7 +14,7 @@ const Contato = () => {
         </p>
 
         <a
-          href="https://wa.me/5511944669394?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Irenoca%20Demillus."
+          href={linkWhatsApp('Olá! Gostaria de saber mais sobre os produtos da Irenoca Demillus.')}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.whatsappBtn}
@@ -42,7 +43,7 @@ const Contato = () => {
           <a href="https://www.instagram.com/irenocademillus" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
             <FaInstagram /> Instagram
           </a>
-          <a href="https://vt.tiktok.com/ZSs1TAjRy/" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+          <a href={CONTATO.tiktokUrl} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
             <FaTiktok /> TikTok
           </a>
           <a href="https://www.facebook.com/ConsultoraIrenocaDeMillus" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>

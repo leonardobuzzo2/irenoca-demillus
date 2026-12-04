@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Sobre from './components/Sobre';
@@ -15,11 +15,16 @@ import MobileCTA from './components/MobileCTA';
 import Tamanho from './components/Tamanho';
 import Sacola from './components/Sacola';
 import SacolaProvider from './context/SacolaProvider';
+import styles from './App.module.css';
 
 const App = () => {
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Respeita quem prefere menos movimento: não esconde nem anima as seções.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const sections = Array.from(document.querySelectorAll('section[id]')) as HTMLElement[];
 
+    // useLayoutEffect aplica o estado oculto antes da pintura, evitando o flash (FOUC).
     sections.forEach(el => {
       el.style.opacity = '0';
       el.style.transform = 'translateY(32px)';
@@ -46,20 +51,8 @@ const App = () => {
 
   return (
     <SacolaProvider>
-      <div style={{
-        background: 'var(--color-primary)',
-        color: '#fff',
-        textAlign: 'center',
-        textWrap: 'balance',
-        fontSize: 'clamp(0.9rem, 0.8rem + 0.5vw, 1.1rem)',
-        fontWeight: 500,
-        padding: '0.8rem 1rem',
-        letterSpacing: '0.04em',
-        textTransform: 'uppercase',
-        lineHeight: 1.45,
-        borderBottom: '3px solid var(--color-accent)',
-      }}>
-        ⚠️ Somos uma <strong style={{ fontWeight: 700, textDecoration: 'underline', textDecorationColor: 'var(--color-accent)', textUnderlineOffset: '4px', textDecorationThickness: '2px' }}>revendedora independente</strong> de produtos DeMillus — <strong style={{ fontWeight: 700 }}>não somos a loja oficial da marca.</strong>
+      <div className={styles.disclaimer}>
+        ⚠️ Somos uma <strong className={styles.disclaimerStrong}>revendedora independente</strong> de produtos DeMillus — <strong className={styles.disclaimerStrongPlain}>não somos a loja oficial da marca.</strong>
       </div>
       <Header />
       <main>

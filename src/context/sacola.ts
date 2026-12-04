@@ -35,7 +35,4 @@ export const useSacola = () => {
   return ctx;
 };
 
-export const WHATSAPP_NUMERO = '5511944669394';
-
-export const linkWhatsApp = (mensagem: string) =>
-  `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+export { WHATSAPP_NUMERO, linkWhatsApp } from '../data/contato';

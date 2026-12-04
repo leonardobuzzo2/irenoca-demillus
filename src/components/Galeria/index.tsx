@@ -5,6 +5,7 @@ import DetalhePeca from './DetalhePeca';
 import { categoryLabels, slugDe, type Category, type Product } from './tipos';
 import { coresPorProduto } from '../../data/cores';
 import { conjuntoPorProduto } from '../../data/conjuntos';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import styles from './styles.module.css';
 
 type Filter = 'todas' | 'novidades' | 'giro' | 'conjuntos' | Category;
@@ -193,6 +194,8 @@ const Galeria = () => {
   useEffect(() => {
     lightboxRef.current?.scrollTo({ top: 0 });
   }, [selected?.id]);
+
+  useFocusTrap(lightboxRef, selected !== null);
 
   const navigate = useCallback((dir: 1 | -1) => {
     if (!selected) return;

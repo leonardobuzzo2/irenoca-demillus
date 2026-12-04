@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FaShoppingBag, FaTimes, FaWhatsapp, FaTrashAlt, FaMinus, FaPlus } from 'react-icons/fa';
 import { useSacola, linkWhatsApp } from '../../context/sacola';
 import { resumoTamanhos } from '../../data/tamanhos';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import styles from './styles.module.css';
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
@@ -14,6 +15,9 @@ const Sacola = () => {
   const [pulsar, setPulsar] = useState(false);
   const anterior = useRef(totalPecas);
   const fecharRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+
+  useFocusTrap(dialogRef, aberta);
 
   useEffect(() => {
     if (totalPecas > anterior.current) {
@@ -86,6 +90,7 @@ const Sacola = () => {
       {aberta && (
         <div className={styles.backdrop} onClick={fechar}>
           <aside
+            ref={dialogRef}
             className={styles.drawer}
             role="dialog"
             aria-modal="true"

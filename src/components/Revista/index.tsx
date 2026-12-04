@@ -4,6 +4,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type { EdicaoRevista } from '../../data/revista';
 import { linkWhatsApp } from '../../context/sacola';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import styles from './styles.module.css';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
@@ -25,6 +26,7 @@ const RevistaFlip = ({ edicao, onClose }: Props) => {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const renderTask = useRef<any>(null);
 
@@ -99,6 +101,8 @@ const RevistaFlip = ({ edicao, onClose }: Props) => {
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey); };
   }, [edicao, onClose, ir]);
 
+  useFocusTrap(modalRef, edicao !== null);
+
   const toqueX = useRef(0);
 
   if (!edicao) return null;
@@ -109,7 +113,7 @@ const RevistaFlip = ({ edicao, onClose }: Props) => {
 
   return (
     <div className={styles.backdrop} onClick={onClose} role="dialog" aria-modal="true" aria-label={`Revista ${edicao.titulo}`}>
-      <div className={styles.modal} onClick={e => e.stopPropagation()}>
+      <div ref={modalRef} className={styles.modal} onClick={e => e.stopPropagation()}>
         <header className={styles.top}>
           <div className={styles.titleWrap}>
             <span className={styles.rotulo}>{edicao.rotulo}</span>

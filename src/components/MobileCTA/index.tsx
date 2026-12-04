@@ -1,4 +1,5 @@
 import { FaBookOpen, FaWhatsapp } from 'react-icons/fa';
+import { linkWhatsApp } from '../../data/contato';
 import styles from './styles.module.css';
 
 const MobileCTA = () => (
@@ -8,7 +9,7 @@ const MobileCTA = () => (
       <span>Catálogo</span>
     </a>
     <a
-      href="https://wa.me/5511944669394?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Irenoca%20Demillus."
+      href={linkWhatsApp('Olá! Gostaria de saber mais sobre os produtos da Irenoca Demillus.')}
       target="_blank"
       rel="noopener noreferrer"
       className={styles.btnWhatsapp}

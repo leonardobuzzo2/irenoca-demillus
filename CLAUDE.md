@@ -188,7 +188,7 @@ irenoca-demillus/
 ### 9. Contato
 - CTA principal: botão WhatsApp grande
 - Texto motivacional para o contato
-- Número: (11) 96572-9586
+- Número: (11) 94466-9394
 
 ### 10. Footer
 - Logo + tagline
@@ -226,7 +226,7 @@ Comportamentos mobile:
 | Fundação          | 2015                                                       |
 | Endereço          | Rua Doze de Outubro, 235, Loja 22 — Lapa, São Paulo, SP    |
 | CEP               | 05073-001                                                  |
-| WhatsApp          | (11) 96572-9586 → `https://wa.me/5511965729586`            |
+| WhatsApp          | (11) 94466-9394 → `https://wa.me/5511944669394`            |
 | Instagram         | `@irenocademillus`                                         |
 | Facebook          | ConsultoraIrenocaDeMillus                                  |
 | Mercado Livre     | `https://www.mercadolivre.com.br/perfil/irenocademillus`   |

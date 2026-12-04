@@ -29,7 +29,7 @@ Estilo: border-radius 12px em cards, botões pill (50px), sombra suave rosa `0 4
 - Nome: Irenoca Demillus
 - Fundadora: Irene dos Santos Buzzo — fundada em 2015 (10+ anos)
 - Endereço: Rua Doze de Outubro, 235, Loja 22 — Lapa, São Paulo, SP — CEP 05073-001
-- WhatsApp: (11) 96572-9586 → link `https://wa.me/5511965729586`
+- WhatsApp: (11) 94466-9394 → link `https://wa.me/5511944669394`
 - Instagram: @irenocademillus
 - Facebook: ConsultoraIrenocaDeMillus
 - Mercado Livre: https://www.mercadolivre.com.br/perfil/irenocademillus
@@ -52,7 +52,7 @@ Estilo: border-radius 12px em cards, botões pill (50px), sombra suave rosa `0 4
 
 8. **Localização** — endereço completo, horário de funcionamento (placeholder "Seg–Sáb, 9h às 18h"), e mapa do Google Maps embutido apontando para "Rua Doze de Outubro, 235, Lapa, São Paulo" — o iframe do mapa deve ser lazy-loaded (`loading="lazy"`) e só renderizar quando entrar no viewport.
 
-9. **Contato** — CTA grande e impactante de WhatsApp com texto motivacional, número visível (11) 96572-9586, e ícones das redes sociais.
+9. **Contato** — CTA grande e impactante de WhatsApp com texto motivacional, número visível (11) 94466-9394, e ícones das redes sociais.
 
 10. **Footer** — logo/tagline, links rápidos (âncoras), endereço, horário, redes sociais, copyright dinâmico com o ano atual.
 
